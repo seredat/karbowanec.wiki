@@ -5,14 +5,15 @@ On this page you will find description how to run karbowanecd with JSON PRC as l
 1. Download latest linux version of karbowanec:
 
 ```
-wget https://github.com/seredat/karbowanec/releases/download/v.1.5.1/karbo-cli-1.5.1-64bit.tar.gz
+wget https://github.com/seredat/karbowanec/releases/download/v.1.5.2/karbowanec-xenial-1.5.2b4-pool_linux_x86_64.zip
 ```
 
 2. Unpack it to directory _/opt/karbo/_:
 
 ```
 sudo mkdir /opt/karbo/
-sudo tar -xf karbo-cli-1.5.1-64bit.tar.gz -C /opt/karbo/
+sudo unzip karbowanec-xenial-1.5.2b4-pool_linux_x86_64.zip -d /opt/karbo/
+sudo rm karbowanec-xenial-1.5.2b4-pool_linux_x86_64.zip
 ```
 
 3. To start service we will use user _karbo_, so lets create it and manage permissions:
@@ -39,9 +40,14 @@ sudo chmod -R 770 /var/log/karbowanecd
 sudo -u karbo /opt/karbo/karbowanecd --data-dir=/opt/karbo/.karbowanec --log-file=/var/log/karbowanecd --restricted-rpc --enable-cors=*  --enable-blockchain-indexes --rpc-bind-ip=0.0.0.0 --rpc-bind-port=32348 --fee-address=KaAxHCPtJaFGDq4xLn3fASf3zVrAmqyE4359zn3r3deVjCeM3CYq7K4Y1pkfZkjfRd1W2VPXVZdA5RBdpc4Vzamo1H4F5qZ
 ```
 
-Stop it via entering `exit` inside daemon session.
+If you facing errors, you could run Karbo node with debug:
+```
+sudo -u karbo /opt/karbo/karbowanecd --restricted-rpc --enable-cors=*  --enable-blockchain-indexes --rpc-bind-ip=0.0.0.0 --rpc-bind-port=32348 --log-level=4 --fee-address=KixW1oDMYMyabY6CdwS13fQuUwmUeXTPThF9s9JfDggbXSQGnZXkrP9LvcJtV9x7qb2pLsSobkXWXCrPsGGeC1V6VPBhPva
+```
+Do not forget to change address to your wallet!
+Stop it via entering `exit` inside daemon session.
 
-6. You could pre-download blockchain bootstrap to speed-up process:
+6. You should pre-download blockchain bootstrap to speed-up process:
 
 ```
 cd ./opt/karbo/.karbowanec
@@ -49,8 +55,10 @@ wget https://bootstrap.krbnodes.pp.ua/blockchain-$(date "+%Y-%m-%d").tar.gz
 tar -xvzf blockchain-$(date "+%Y-%m-%d").tar.gz
 rm -f blockchain-$(date "+%Y-%m-%d").tar.gz
 ```
+Start karbo daemon again and wait for SYNCHRONIZED OK.
+After that, stop it via entering `exit` inside daemon session.
 
-7. To start _karbowanecd_ , we need to create service file in _/etc/systemd/system_:
+7. To autostart _karbowanecd_ daemon, we need to create service file in _/etc/systemd/system_:
 
 ```
 nano /etc/systemd/system/karbowanecd.service
@@ -71,7 +79,7 @@ SuccessExitStatus=143
 WantedBy=multi-user.target
 ```
 
-Do not forget to change address to your wallet!
+**Do not forget to change address to your wallet!**
 
 8. Run service:
 
@@ -96,4 +104,17 @@ systemctl status karbowanecd.service
    CGroup: /system.slice/karbowanecd.service
            └─14788 /opt/karbo/karbowanecd --data-dir=/opt/karbo/.karbowanec --log-file=/var/log/karbowanecd --restricted-rpc --rpc-bi
 lines 1-7/7 (END)
+```
+
+And check your Karbo masternode from browser:
+http://YOUR.KARBO.NODE.IP:32348/feeaddress
+http://YOUR.KARBO.NODE.IP:32348/getinfo
+
+You should see something like
+```
+{"fee_address":"KixW1oDMYMyabY6CdwS13fQuUwmUeXTPThF9s9JfDggbXSQGnZXkrP9LvcJtV9x7qb2pLsSobkXWXCrPsGGeC1V6VPBhPva","status":"OK"}
+```
+and
+```
+{"alt_blocks_count":0,"difficulty":31587743616,"fee_address":"KixW1oDMYMyabY6CdwS13fQuUwmUeXTPThF9s9JfDggbXSQGnZXkrP9LvcJtV9x7qb2pLsSobkXWXCrPsGGeC1V6VPBhPva","grey_peerlist_size":4999,"height":246157,"incoming_connections_count":2,"last_known_block_index":246156,"outgoing_connections_count":8,"rpc_connections_count":4,"start_time":1529927013,"status":"OK","top_block_hash":"b48c000f0c02daa270610a0cb8e69b68951f576c47a6c1e5c86142ae5fef8577","tx_count":313762,"tx_pool_size":0,"version":"1.5.2b4-pool.784 (d0b38bf-dirty)","white_peerlist_size":1000}
 ```
