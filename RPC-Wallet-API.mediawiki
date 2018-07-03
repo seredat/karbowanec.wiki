@@ -272,11 +272,17 @@ Input:
 | Public spend key. If publicSpendKey was specified, RPC Wallet creates view address
 | align="center" | string
 | align="center" | 
+|-
+| align="center" | reset | 
+| align="center" | No
+| Determines whether reset wallet or not on address creation with spendKey. By default is true - do reset (old behavior)
+| align="center" | boolean
+| align="center" |
 |}
 
 '''Note:''' If none of the above mentioned parameters were specified, RPC Wallet creates spend address with generated spend key. 
 
-'''Note:''' both above mentioned parameters can't be present in a single request
+'''Note:''' both above mentioned keys in parameters can't be present in a single request
 
 
 Output: 
