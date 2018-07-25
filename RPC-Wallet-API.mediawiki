@@ -60,6 +60,75 @@ Output value example:
  }
 ```
 
+
+==Get status==
+
+'''getStatus()''' method returns information about the current RPC Wallet state: block_count, known_block_count, last_block_hash, peer_count an minimal_fee.
+
+
+No input.
+
+
+Output: 
+
+{| cellspacing="0" cellpadding="5" border="1"
+! Argument
+! Description
+! Format
+! Example
+|-
+| blockCount
+| Node's known number of blocks
+| align="center" | uint32
+| align="center" | 123456
+|-
+| knownBlockCount
+| Maximum known number of blocks of all seeds that are connected to the node
+| align="center" | uint32
+| align="center" | 123123
+|-
+| lastBlockHash
+| Hash of the last known block
+| align="center" | string
+| align="center" | 8a6f1cb7ed7a9db4751d7b283a0482baff20567173dbfae136c9bceb188e51c4
+|- 
+| peerCount
+| Connected peers number
+| align="center" | uint32
+| align="center" | 5
+|- 
+| minimalFee
+| Current minimum transaction fee in atomic units. Should be rounded up or doubled to make sure tx will pass in case of minimalFee fluctuations.
+| align="center" | uint64
+| align="center" | 15573245551
+|}
+
+
+Input example:
+```
+ {  
+   'params':{  
+   },
+   'jsonrpc':'2.0',
+   'id':'test',
+   'method':'getStatus'
+ }
+```
+Output example:
+```
+ {  
+   'jsonrpc':'2.0',
+   'id':'test',
+   'result':{  
+      'peerCount':2,
+      'blockCount':1,
+      'lastBlockHash':'8a6f1cb7ed7a9db4751d7b283a0482baff20567173dbfae136c9bceb188e51c4',
+      'knownBlockCount':0
+   }
+ }
+```
+
+
 ==Save==
 
 '''save()''' method allows you to save your wallet by request.
@@ -1093,3 +1162,315 @@ Return value example:
  }
 ```
 
+
+==Get status==
+
+'''getStatus()''' method returns information about the current RPC Wallet state: block_count, known_block_count, last_block_hash, peer_count an minimal_fee.
+
+
+No input.
+
+
+Output: 
+
+{| cellspacing="0" cellpadding="5" border="1"
+! Argument
+! Description
+! Format
+! Example
+|-
+| blockCount
+| Node's known number of blocks
+| align="center" | uint32
+| align="center" | 123456
+|-
+| knownBlockCount
+| Maximum known number of blocks of all seeds that are connected to the node
+| align="center" | uint32
+| align="center" | 123123
+|-
+| lastBlockHash
+| Hash of the last known block
+| align="center" | string
+| align="center" | 8a6f1cb7ed7a9db4751d7b283a0482baff20567173dbfae136c9bceb188e51c4
+|- 
+| peerCount
+| Connected peers number
+| align="center" | uint32
+| align="center" | 5
+|- 
+| minimalFee
+| Current minimum transaction fee in atomic units. Should be rounded up or doubled to make sure tx will pass in case of minimalFee fluctuations.
+| align="center" | uint64
+| align="center" | 15573245551
+|}
+
+
+Input example:
+```
+ {  
+   'params':{  
+   },
+   'jsonrpc':'2.0',
+   'id':'test',
+   'method':'getStatus'
+ }
+```
+Output example:
+```
+ {  
+   'jsonrpc':'2.0',
+   'id':'test',
+   'result':{  
+      'peerCount':2,
+      'blockCount':1,
+      'lastBlockHash':'8a6f1cb7ed7a9db4751d7b283a0482baff20567173dbfae136c9bceb188e51c4',
+      'knownBlockCount':0
+   }
+ }
+```
+
+==Estimate fusion==
+
+'''estimateFusion()''' method counts the number of unspent outputs of the specified addresses and returns how many of those outputs can be optimized.
+
+This method is used to understand if a fusion transaction can be created. If '''fusionReadyCount''' returns a value = 0, then a fusion transaction cannot be created.
+
+Input: 
+
+{| cellspacing="0" cellpadding="5" border="1"
+! Argument
+! Mandatory
+! Description
+! Format
+! Example
+|-
+| align="center" | threshold
+| align="center" | Yes
+| Value that determines which outputs will be optimized. Only the outputs, lesser than the threshold value, will be included into a fusion transaction.
+| align="center" | uint64
+| align="center" | 1000000
+|-
+| align="center" | addresses
+| align="center" | No 
+| Array of strings, where each string is an address to take the funds from.
+| align="center" | array
+| align="center" | See below
+|}
+
+
+Output: 
+
+{| cellspacing="0" cellpadding="5" border="1"
+! Argument
+! Description
+! Format
+! Example
+|-
+| align="center" | totalOutputCount
+| Total number of unspent outputs of the specified addresses.
+| align="center" | uint64
+| align="center" | 1000
+|-
+| align="center" | fusionReadyCount
+| Number of outputs that can be optimized.
+| align="center" | uint64
+| align="center" | 50
+|}
+
+
+Input example:
+```
+ {  
+   'params':{  
+      'threshold':1000000,
+      'addresses':[  
+         'Kis97C9AM1PQataUmbpjmXbZz2KSynxgURYb8moceDPXVWBwt4pjGtvAmfY3qmhcrBZgyKfLGnhGCW8LxBHGiDrrC5GLjhD',
+         'KdAzF8benG4aygdY5v5R5j8bLrzN1hSTfb2c8UneNbNW1VB4QnWD7SSPGpne17HGiLhid1VGq73B3Wc6ZWLaq2GZEaw9hrc',
+         'KbzvFzjQeWCZawinhkDZUKF6pjDv1TLU678poSAEFKWRL3kgWk48sxCN8z6tpfkzMZ82AQyfhiU4uZ66mnU942AHKokr6PG'
+      ]
+   },
+   'jsonrpc':'2.0',
+   'id':'test',
+   'method':'estimateFusion'
+ }
+```
+
+Output example:
+```
+ {
+   'jsonrpc':'2.0',
+   'id':'test',
+   'result':{  
+      'totalOutputCount':1000,
+      'fusionReadyCount':50
+   }
+ }
+```
+
+==Send fusion transaction==
+
+'''sendFusionTransaction()''' method allows you to send a fusion transaction, by taking funds from selected addresses and transferring them to the destination address. 
+
+If there aren't any outputs that can be optimized, '''sendFusionTransaction()''' will return an error. You can use '''estimateFusion''' to check the outputs, available for the optimization.
+
+Input:
+
+{| cellspacing="0" cellpadding="5" border="1"     
+! Argument
+! Mandatory
+! Description
+! Format
+! Example
+|-
+| align="center" | threshold
+| align="center" | Yes
+| Value that determines which outputs will be optimized. Only the outputs, lesser than the threshold value, will be included into a fusion transaction. 
+| align="center" | uint64
+| align="center" | 1000000
+|- 
+| align="center" | anonymity
+| align="center" | Yes
+| Privacy level (a discrete number from 1 to infinity). Level 6 and higher is recommended.
+| align="center" | uint64
+| align="center" | 6
+|-
+| align="center" | addresses
+| align="center" | No 
+| Array of strings, where each string is an address to take the funds from.
+| align="center" | array
+| align="center" | See below
+|-
+| align="center" | destinationAddress
+| align="center" | No
+| An address that the optimized funds will be sent to. Valid and existing in this container address. 
+| align="center" | string
+| align="center" | Kis97C9AM1PQataUmbpjmXbZz2KSynxgURYb8moceDPXVWBwt4pjGtvAmfY3qmhcrBZgyKfLGnhGCW8LxBHGiDrrC5GLjhD
+|}
+
+Note: if container contains only 1 address, '''destinationAddress''' field can be left empty and the funds are going to be sent to this address.
+
+Note: if '''addresses''' field contains only 1 address, '''destinationAddress''' can be left empty and the funds are going to be sent to this address.
+
+Note: in the rest of the cases, '''destinationAddress''' field is mandatory and must contain an address.
+
+
+
+Output: 
+
+{| cellspacing="0" cellpadding="5" border="1"
+! Argument
+! Description
+! Format
+! Example
+|-
+| transactionHash
+| Hash of the sent transaction. 
+| string
+| 93faedc8b8a80a084a02dfeffd163934746c2163f23a1b6022b32423ec9ae08f
+|}
+
+
+Input Example:
+```
+ {  
+   'params':{  
+      'anonymity':6,
+      'threshold':1000000,
+      'addresses':[  
+         'Kis97C9AM1PQataUmbpjmXbZz2KSynxgURYb8moceDPXVWBwt4pjGtvAmfY3qmhcrBZgyKfLGnhGCW8LxBHGiDrrC5GLjhD',
+         'KdAzF8benG4aygdY5v5R5j8bLrzN1hSTfb2c8UneNbNW1VB4QnWD7SSPGpne17HGiLhid1VGq73B3Wc6ZWLaq2GZEaw9hrc',
+         'KbzvFzjQeWCZawinhkDZUKF6pjDv1TLU678poSAEFKWRL3kgWk48sxCN8z6tpfkzMZ82AQyfhiU4uZ66mnU942AHKokr6PG'
+      ],
+      'destinationAddress':'Kak1Nwr16RtJ5M4wLVM7bnAXSMgimsgxiQtoSTXSBUrsQHQ6CbLKeXwimHyn2iqorN2DqL2b4HcaiJLvPmRbUMVXJTLqbjT'
+   },
+   'jsonrpc':'2.0',
+   'id':'test',
+   'method':'sendFusionTransaction'
+ }
+```
+
+Return value example:
+```
+ {  
+   'jsonrpc':'2.0',
+   'id':'test',
+   'result':{  
+      'transactionHash':'93faedc8b8a80a084a02dfeffd163934746c2163f23a1b6022b32423ec9ae08f'
+   }
+ }
+```
+
+==Validate address==
+
+'''validateAddress()''' method allows you to check if provided address is valid.
+
+Input: 
+
+{| cellspacing="0" cellpadding="5" border="1"
+! Argument
+! Mandatory
+! Description
+! Format
+! Example
+|-
+| align="center" | Address
+| align="center" | Yes
+| Address to validate 
+| align="center" | string
+| align="center" | Kak1Nwr16RtJ5M4wLVM7bnAXSMgimsgxiQtoSTXSBUrsQHQ6CbLKeXwimHyn2iqorN2DqL2b4HcaiJLvPmRbUMVXJTLqbjT
+|}
+
+Output: 
+
+{| cellspacing="0" cellpadding="5" border="1"
+! Argument
+! Description
+! Format
+! Example
+|-
+| address
+| Parsed address. 
+| align="center" | string
+| Kak1Nwr16RtJ5M4wLVM7bnAXSMgimsgxiQtoSTXSBUrsQHQ6CbLKeXwimHyn2iqorN2DqL2b4HcaiJLvPmRbUMVXJTLqbjT
+|-
+| isvalid
+| whether the address is valid or invalid
+| align="center" | boolean
+| true
+|-
+| spendPublicKey
+| Public spend key
+| align="center" | string
+| 17d068a5d62767661597779af63b7938f1e723052a2d0b8ed8fc6680cde3f88b
+|-
+| viewPublicKey
+| Public view key
+| align="center" | string
+| 32c547698847b6f9b04bc9035a8d97074d2c09bd8ef63f67b0941f30c8f39e9a
+|}
+
+
+Input Example:
+```
+ {
+ 	"jsonrpc":"2.0",
+	"method":"validateAddress",
+  	"params":{
+ 		"address":"Kak1Nwr16RtJ5M4wLVM7bnAXSMgimsgxiQtoSTXSBUrsQHQ6CbLKeXwimHyn2iqorN2DqL2b4HcaiJLvPmRbUMVXJTLqbjT"
+ 	}
+ }
+```
+
+Return value example:
+```
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "address": "Kak1Nwr16RtJ5M4wLVM7bnAXSMgimsgxiQtoSTXSBUrsQHQ6CbLKeXwimHyn2iqorN2DqL2b4HcaiJLvPmRbUMVXJTLqbjT",
+        "isvalid": true,
+        "spendPublicKey": "17d068a5d62767661597779af63b7938f1e723052a2d0b8ed8fc6680cde3f88b",
+        "viewPublicKey": "32c547698847b6f9b04bc9035a8d97074d2c09bd8ef63f67b0941f30c8f39e9a"
+    }
+}
+```
