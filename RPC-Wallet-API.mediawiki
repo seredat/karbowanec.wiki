@@ -98,7 +98,7 @@ Output:
 | align="center" | 5
 |- 
 | minimalFee
-| Current minimum transaction fee in atomic units.  **Do not use received value 'as is',** but to round it up to one of two first digits after leading zeroes or double it to make sure tx will pass in case of minimalFee fluctuations.
+| Current minimum transaction fee in atomic units.  '''Do not use received value 'as is',''' but to round it up to one of two first digits after leading zeroes or double it to make sure tx will pass in case of minimalFee fluctuations.
 | align="center" | uint64
 | align="center" | 15573245551
 |}
