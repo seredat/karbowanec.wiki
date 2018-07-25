@@ -116,16 +116,17 @@ Input example:
 ```
 Output example:
 ```
- {  
-   'jsonrpc':'2.0',
-   'id':'test',
-   'result':{  
-      'peerCount':2,
-      'blockCount':1,
-      'lastBlockHash':'8a6f1cb7ed7a9db4751d7b283a0482baff20567173dbfae136c9bceb188e51c4',
-      'knownBlockCount':0
-   }
- }
+{
+  "id": "test",
+  "jsonrpc": "2.0",
+  "result": {
+    "blockCount": 256739,
+    "knownBlockCount": 256739,
+    "lastBlockHash": "1ae2b3fd7351a84c775e3088869efcc8afe6424cc2bc0ba9bd448c542061099b",
+    "minimalFee": 15645551732,
+    "peerCount": 7
+  }
+}
 ```
 
 
