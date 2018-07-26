@@ -1,10 +1,12 @@
-Starting block v. 4 adaptive, difficulty driven minimum transaction fee was introduced. Its purpose is to stay at about the same level in fiat equivalent independently of the currency price. You can read more about the adaptive minimum fee in Karbo [whitepaper](http://karbo.io/whitepaper.pdf). It varies depending on difficulty, therefore, services need to get the current minimum fee from the node when sending transactions.
+Starting block v. 4 adaptive, difficulty driven minimum transaction fee is introduced. Its purpose is to stay at about the same level in fiat equivalent independently of the currency price. You can read more about the adaptive minimum fee in Karbo [whitepaper](http://karbo.io/whitepaper.pdf). It varies depending on difficulty, therefore, services need to get the current minimum fee from the node when sending transactions.
 
 Minimum tx fee is provided in responses from `karbowanecd` or `walletd` in atomic units and **it is suggested not to use received value 'as is', but to round it up to one of two first digits after leading zeroes or double it** to make sure tx will not become invalid and stuck due to fee fluctuations. What we mean by 'rounding up': let's assume we have a current minimum fee as 0.015662860155 KRB in readable form. It is safer to send tx with fee 0.016000000000 KRB or even 0.020000000000 KRB because minimum fee can change a little in next blocks, and become higher which will render tx invalid if it won't get into the block by that time.
 
 For services accepting payments in KRB and finalizing transaction upon tx notification without network confirmations, it is recommended to at least check tx fee value against the current tx fee to see whether it has some margin.
 
 The maximum value for minimum tx fee is 0.1 KRB or 100000000000 atomic units.
+
+Until the hardfork at height 266000 old minimum fee is used.
 
 ###  walletd
 
