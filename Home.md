@@ -1,8 +1,12 @@
-Welcome to the karbowanec wiki!
+Welcome to the Karbo Wiki!
+
+Use the menu to the right to navigate to documentation.
 
 ## Minimum mixin
 
-Please bear in mind that in the v. 1.5.3 **minimum mixin limit is set to 2**, it is still possible to send with zero mixin although this is undesirable and is not recommended. If you experience problems with sending transactions with errors like 'Mixin count is too big', please use _fusion transactions_ to optimize your wallet inputs (described in wiki documentation:  [estimateFusion()](https://github.com/seredat/karbowanec/wiki/RPC-Wallet-API#Estimate_fusion) and [sendFusionTransaction()](https://github.com/seredat/karbowanec/wiki/RPC-Wallet-API#Send_fusion_transaction)). Fusion transactions are free!
+Please bear in mind that in the v. 1.5.3 **minimum mixin limit is set to 2**, it is still possible to send with zero mixin although this is undesirable and is not recommended. 
+
+If you experience problems with sending transactions with errors like _'Mixin count is too big',_ please use _**fusion transactions**_ to optimize your wallet inputs (described in wiki documentation:  [estimateFusion()](https://github.com/seredat/karbowanec/wiki/RPC-Wallet-API#Estimate_fusion) and [sendFusionTransaction()](https://github.com/seredat/karbowanec/wiki/RPC-Wallet-API#Send_fusion_transaction)). Fusion transactions are free!
 
 ## Adaptive fee
 
