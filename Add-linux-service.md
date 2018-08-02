@@ -5,15 +5,15 @@ On this page you will find description how to run karbowanecd with JSON PRC as l
 1. Download latest linux version of karbowanec:
 
 ```
-wget https://github.com/seredat/karbowanec/releases/download/v.1.5.2/karbowanec-xenial-1.5.2b4-pool_linux_x86_64.zip
+wget https://github.com/seredat/karbowanec/releases/download/v.1.5.4/karbowanec-xenial-1.5.4_linux_x86_64.zip
 ```
 
 2. Unpack it to directory _/opt/karbo/_:
 
 ```
 sudo mkdir /opt/karbo/
-sudo unzip karbowanec-xenial-1.5.2b4-pool_linux_x86_64.zip -d /opt/karbo/
-sudo rm karbowanec-xenial-1.5.2b4-pool_linux_x86_64.zip
+sudo unzip karbowanec-xenial-1.5.4_linux_x86_64.zip -d /opt/karbo/
+sudo rm karbowanec-xenial-1.5.4_linux_x86_64.zip
 ```
 
 3. To start service we will use user _karbo_, so lets create it and manage permissions:
@@ -37,12 +37,12 @@ sudo chmod -R 770 /var/log/karbowanecd
 5. Lets check if everything is ok. Try to run daemon with _karbo_ user permission:
 
 ```
-sudo -u karbo /opt/karbo/karbowanecd --data-dir=/opt/karbo/.karbowanec --log-file=/var/log/karbowanecd --restricted-rpc --enable-cors=*  --enable-blockchain-indexes --rpc-bind-ip=0.0.0.0 --rpc-bind-port=32348 --fee-address=KaAxHCPtJaFGDq4xLn3fASf3zVrAmqyE4359zn3r3deVjCeM3CYq7K4Y1pkfZkjfRd1W2VPXVZdA5RBdpc4Vzamo1H4F5qZ
+sudo -u karbo /opt/karbo/karbowanecd --data-dir=/opt/karbo/.karbowanec --log-file=/var/log/karbowanecd --restricted-rpc --enable-cors=* --enable-blockchain-indexes --rpc-bind-ip=0.0.0.0 --rpc-bind-port=32348 --fee-address=KaAxHCPtJaFGDq4xLn3fASf3zVrAmqyE4359zn3r3deVjCeM3CYq7K4Y1pkfZkjfRd1W2VPXVZdA5RBdpc4Vzamo1H4F5qZ
 ```
 
 If you facing errors, you could run Karbo node with debug:
 ```
-sudo -u karbo /opt/karbo/karbowanecd --restricted-rpc --enable-cors=*  --enable-blockchain-indexes --rpc-bind-ip=0.0.0.0 --rpc-bind-port=32348 --log-level=4 --fee-address=KixW1oDMYMyabY6CdwS13fQuUwmUeXTPThF9s9JfDggbXSQGnZXkrP9LvcJtV9x7qb2pLsSobkXWXCrPsGGeC1V6VPBhPva
+sudo -u karbo /opt/karbo/karbowanecd --restricted-rpc --enable-cors=*  --enable-blockchain-indexes --rpc-bind-ip=0.0.0.0 --rpc-bind-port=32348 --log-level=4 --fee-address=KaAxHCPtJaFGDq4xLn3fASf3zVrAmqyE4359zn3r3deVjCeM3CYq7K4Y1pkfZkjfRd1W2VPXVZdA5RBdpc4Vzamo1H4F5qZ
 ```
 Do not forget to change address to your wallet!
 Stop it via entering `exit` inside daemon session.
@@ -112,9 +112,9 @@ http://YOUR.KARBO.NODE.IP:32348/getinfo
 
 You should see something like
 ```
-{"fee_address":"KixW1oDMYMyabY6CdwS13fQuUwmUeXTPThF9s9JfDggbXSQGnZXkrP9LvcJtV9x7qb2pLsSobkXWXCrPsGGeC1V6VPBhPva","status":"OK"}
+{"fee_address":"KaAxHCPtJaFGDq4xLn3fASf3zVrAmqyE4359zn3r3deVjCeM3CYq7K4Y1pkfZkjfRd1W2VPXVZdA5RBdpc4Vzamo1H4F5qZ","status":"OK"}
 ```
 and
 ```
-{"alt_blocks_count":0,"difficulty":31587743616,"fee_address":"KixW1oDMYMyabY6CdwS13fQuUwmUeXTPThF9s9JfDggbXSQGnZXkrP9LvcJtV9x7qb2pLsSobkXWXCrPsGGeC1V6VPBhPva","grey_peerlist_size":4999,"height":246157,"incoming_connections_count":2,"last_known_block_index":246156,"outgoing_connections_count":8,"rpc_connections_count":4,"start_time":1529927013,"status":"OK","top_block_hash":"b48c000f0c02daa270610a0cb8e69b68951f576c47a6c1e5c86142ae5fef8577","tx_count":313762,"tx_pool_size":0,"version":"1.5.2b4-pool.784 (d0b38bf-dirty)","white_peerlist_size":1000}
+{"alt_blocks_count":0,"difficulty":25084820779,"fee_address":"KaAxHCPtJaFGDq4xLn3fASf3zVrAmqyE4359zn3r3deVjCeM3CYq7K4Y1pkfZkjfRd1W2VPXVZdA5RBdpc4Vzamo1H4F5qZ","grey_peerlist_size":4999,"height":259154,"incoming_connections_count":0,"last_known_block_index":259153,"min_tx_fee":18066428108,"outgoing_connections_count":8,"readable_tx_fee":"0.018066428108","rpc_connections_count":1,"start_time":1533241937,"status":"OK","top_block_hash":"6aa91e26d5fcbb3661e16c137358762122fb98b2e781c331bcbe302ab726842a","tx_count":324054,"tx_pool_size":0,"version":"1.5.4.801 ()","white_peerlist_size":1000}
 ```
