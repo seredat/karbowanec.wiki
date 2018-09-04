@@ -38,7 +38,7 @@ Default Karbowanec daemon ports are 32347 and 32348.
 
 Use the following command to start Karbowanec RPC Wallet with a remote connection: 
 
- $ ./walletd --container-file=<mycontainer> --container-password=<mypass> --daemon-address=<remote_ip> --daemon-port=32347
+$ ./walletd --container-file=<mycontainer> --container-password=<mypass> --daemon-address=<remote_ip> --daemon-port=32347
 
 Note: Karbowanec daemon (Karbowanecd) should be running at the moment RPC wallet is starting in a remote connection mode.
 
@@ -50,17 +50,17 @@ You can also start Karbowanec RPC Wallet with an in-process node. This allows yo
 
 Use the following command to start Karbowanec RPC Wallet with an in-process node
 
- $ ./walletd --container-file=<mycontainer> --container-password=<mypass> --local
+$ ./walletd --container-file=<mycontainer> --container-password=<mypass> --local
 
 === Configure Karbowanec RPC Wallet ===
 
 To configure RPC wallet you can use both command line and config file. Config file allows you to configure your settings only once and use "--config" option further. The command below launches Karbowanec RPC Wallet with a specific config file:
 
- $ ./walletd --config=/home/Downloads/myconfig.conf
+$ ./walletd --config=/home/Downloads/myconfig.conf
 
 To get help on available options run:
 
- $ ./walletd -h
+$ ./walletd -h
 
 Please note, Karbowanec RPC Wallet config file may consist only of these options:
 
