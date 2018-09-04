@@ -1,4 +1,4 @@
-Welcome to the Karbo Wiki!
+Welcome to the  Wiki!
 
 Use the menu to the right to navigate to documentation.
 
