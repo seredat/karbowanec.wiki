@@ -5,15 +5,15 @@ On this page you will find description how to run karbowanecd with JSON PRC as l
 1. Download latest linux version of karbowanec:
 
 ```
-wget https://github.com/seredat/karbowanec/releases/download/v.1.5.4/karbowanec-xenial-1.5.4_linux_x86_64.zip
+wget https://github.com/seredat/karbowanec/releases/download/v.1.5.9/karbowanec-xenial-1.5.9_linux_x86_64.zip
 ```
 
 2. Unpack it to directory _/opt/karbo/_:
 
 ```
 sudo mkdir /opt/karbo/
-sudo unzip karbowanec-xenial-1.5.4_linux_x86_64.zip -d /opt/karbo/
-sudo rm karbowanec-xenial-1.5.4_linux_x86_64.zip
+sudo unzip karbowanec-xenial-1.5.9_linux_x86_64.zip -d /opt/karbo/
+sudo rm karbowanec-xenial-1.5.9_linux_x86_64.zip
 ```
 
 3. To start service we will use user _karbo_, so lets create it and manage permissions:
@@ -118,3 +118,11 @@ and
 ```
 {"alt_blocks_count":0,"difficulty":25084820779,"fee_address":"KaAxHCPtJaFGDq4xLn3fASf3zVrAmqyE4359zn3r3deVjCeM3CYq7K4Y1pkfZkjfRd1W2VPXVZdA5RBdpc4Vzamo1H4F5qZ","grey_peerlist_size":4999,"height":259154,"incoming_connections_count":0,"last_known_block_index":259153,"min_tx_fee":18066428108,"outgoing_connections_count":8,"readable_tx_fee":"0.018066428108","rpc_connections_count":1,"start_time":1533241937,"status":"OK","top_block_hash":"6aa91e26d5fcbb3661e16c137358762122fb98b2e781c331bcbe302ab726842a","tx_count":324054,"tx_pool_size":0,"version":"1.5.4.801 ()","white_peerlist_size":1000}
 ```
+
+# Update KARBO masternode
+
+1. Check current Karbo version: `karbowanecd --version`
+2. Download new Karbo binaries, unzip it.
+3. Stop Karbo daemon: `systemctl start karbowanecd.service`
+4. Replace Karbo binaries with new
+5. Start Karbo daemon: `systemctl start karbowanecd.service` and check Karbo version: `karbowanecd --version`
