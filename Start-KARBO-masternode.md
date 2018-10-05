@@ -125,4 +125,4 @@ and
 2. Download new Karbo binaries, unzip it.
 3. Stop Karbo daemon: `systemctl stop karbowanecd.service`
 4. Replace Karbo binaries with a fresh one.
-5. Start Karbo daemon: `systemctl start karbowanecd.service` and check Karbo version: `karbowanecd --version`
+5. Start Karbo daemon: `systemctl start karbowanecd.service` and check Karbo daemon status `systemctl status karbowanecd.service` and version: `karbowanecd --version`
