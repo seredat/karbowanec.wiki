@@ -605,8 +605,6 @@ Output example:
 ```
 ### send_fusion ###
 
-### transfer ###
-
 Optimize wallet (fuse many small outputs into fewer larger ones) to be able to send large amounts in a single transaction as with smaller inputs count its size will be smaller.
 
 URL:
@@ -629,6 +627,10 @@ Input:
  			"type" : "string"
  		},
  		
+ 		"threshold" : {
+ 			"type" : "integer"
+ 		},
+
  		"mixin" : {
  			"type" : "integer"
  		},
