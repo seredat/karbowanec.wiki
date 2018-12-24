@@ -51,7 +51,7 @@ Stop it via entering `exit` inside daemon session.
 
 ```
 cd ./opt/karbo/.karbowanec
-wget https://bootstrap.krbnodes.pp.ua/blockchain-$(date "+%Y-%m-%d").tar.gz
+wget https://bootstrap.karbo.io/blockchain-$(date "+%Y-%m-%d").tar.gz
 tar -xvzf blockchain-$(date "+%Y-%m-%d").tar.gz
 rm -f blockchain-$(date "+%Y-%m-%d").tar.gz
 ```
