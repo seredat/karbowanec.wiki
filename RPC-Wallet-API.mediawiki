@@ -1475,3 +1475,282 @@ Return value example:
     }
 }
 ```
+
+==Create delayed transaction==
+
+'''createDelayedTransaction()''' method creates a delayed transaction. Such transactions are not sent into the network automatically and should be pushed using sendDelayedTransaction method.
+
+Input: 
+
+{| cellspacing="0" cellpadding="5" border="1"
+! Argument
+! Mandatory
+! Description
+! Format
+! Example
+|-
+| addresses
+| align="center" | No
+| Array of strings, where each string is an address 
+| align="center" | array
+| See below
+|-
+| transfers
+| align="center" | Yes
+| Array that contains:
+* address – string
+* amount – int64
+| align="center" | array
+| "amount": 10000000000,
+"address": "KicW5PKpT2FQb8YKzKfQu27reK6FDZdnAEZ3dUbAoMwc1JeL1BgabGJ14VfzRiX951V4gXwTH1vf5TjVwuwn2f1wQkdpSg5"
+|-
+| fee
+| align="center" | Yes
+| Transaction fee. This parameter should be specified in minimal available KRB units.
+| align="center" | uint64
+| 10000000000
+|-
+| align="left" | unlockTime
+| align="center" | No
+| Height of the block until which transaction is going to be locked for spending.
+| align="center" | uint64
+| 0
+|-
+| anonymity
+| align="center" | Yes
+| Privacy level (a discrete number from 1 to infinity). Level 6 and higher is recommended.
+| align="center" | uint64
+| 6
+|-
+| extra
+| align="center" | No
+| String of variable length. Can contain A-Z, 0-9 characters.
+| align="center" | string
+| something123
+|-
+| paymentId
+| align="center" | No
+| payment_id
+| align="center" | string
+| f9e13241e0b31844aa7ec17768e2dcb41c268bed84b3d0f7e4be9e8bde625212
+|-
+| changeAddress
+| align="center" | No
+| Valid and existing in this container address.
+| align="center" | string
+| Kak1Nwr16RtJ5M4wLVM7bnAXSMgimsgxiQtoSTXSBUrsQHQ6CbLKeXwimHyn2iqorN2DqL2b4HcaiJLvPmRbUMVXJTLqbjT
+|}
+
+Note: if container contains only 1 address, '''changeAddress''' field can be left empty and the change is going to be sent to this address
+
+Note: if '''addresses''' field contains only 1 address, '''changeAddress''' can be left empty and the change is going to be sent to this address
+
+Note: in the rest of the cases, '''changeAddress''' field is mandatory and must contain an address.
+
+Note: outputs that were used for this transactions will be locked until the transaction is sent or cancelled
+
+
+Output: 
+
+{| cellspacing="0" cellpadding="5" border="1"
+! Argument
+! Description
+! Format
+! Example
+|-
+| transactionHash
+| Hash of the sent transaction. 
+| align="center" | string
+| 93faedc8b8a80a084a02dfeffd163934746c2163f23a1b6022b32423ec9ae08f
+|}
+
+Input Example:
+```
+{  
+  'params':{  
+     'anonymity':0,
+     'fee':1000000,
+     'unlockTime':0,
+     'paymentId':'somePaymentId',
+     'addresses':[  
+        'KcQTbNJrh5kPVu2oJbRGA2AZAjiRdkZDMVuvzirpJD1jirBcZm4LBF5GhBb2Z4ycW8QJ35DcVpx4phx8eYbHKwHbFkKp6HF',
+        'KayLEZuEn35Fk7jxFrSJjACYdiNJUJUZJHqqAjyrxceCQhAemA8BFZjBKpER6zXd7zCUNm1Dw9SKc44cLtFKx8i86UQVN9s',
+        'Kj93UPwkr996gz7YnEbvt2MbdJH9B1LVDerpU3ccei8p7YYU1U6knMFPFLPLu1HqcVRHZWh7w5EgQYjqTZnpDTcZQM8WXh9'
+     ],
+     'transfers':[  
+        {  
+           'amount':123456,
+           'address':'KhSU5yrrqJXYE77xXXDiybNpvngkGAZ5S4pqfwTDLbPRceaUAuVQasmG5DZfjkhH3n62MMBfTyHGY7W772bTjMZsS6tMtsT'
+        },
+        {  
+           'amount':234567,
+           'address':'KengGF55Xgo48K6Z5qwfgF3zFMve4gaFy6GyifShHndjLeDn4Mb2PHrR2CYCUKfneRSvFujPHoeZwbMdTziCXw2jDwhThy3'
+        },
+        {  
+           'amount':345678,
+           'address':'Ka6VdMqB6XuLwvMyJsfBakaD3FzxJ1EFDcM3fHx96SvKbPZUcMVTtTsQuB3LxVBfKaYh1jTNNfyvJEKrGoysWyUZKTPv6hL'
+        }
+     ],
+     'changeAddress':'KcQTbNJrh5kPVu2oJbRGA2AZAjiRdkZDMVuvzirpJD1jirBcZm4LBF5GhBb2Z4ycW8QJ35DcVpx4phx8eYbHKwHbFkKp6HF'
+  },
+  'jsonrpc':'2.0',
+  'id':'test',
+  'method':'createDelayedTransaction'
+}
+```
+
+Return value example:
+
+```
+{  
+  'jsonrpc':'2.0',
+  'id':'test',
+  'result':{  
+     'transactionHash':'93faedc8b8a80a084a02dfeffd163934746c2163f23a1b6022b32423ec9ae08f'
+  }
+}
+```
+
+==Send delayed transaction==
+
+'''sendDelayedTransaction()''' method sends a specified delayed transaction.
+
+Input:
+
+{| cellspacing="0" cellpadding="5" border="1"
+! Argument
+! Mandatory
+! Description
+! Format
+! Example
+|-
+| transactionHash
+| align="center" | Yes
+| Valid, existing delayed transaction 
+| align="center" | string
+| c671d1005eaaf7c51b1e23eeec1c899e43fa7a332cdc2bcf1e45b908e23d8837
+|}
+
+Output:
+
+In case of success returns an empty JSON object.
+
+Input example:
+
+```
+{  
+  'params':{  
+     'transactionHash':'c671d1005eaaf7c51b1e23eeec1c899e43fa7a332cdc2bcf1e45b908e23d8837'
+  },
+  'jsonrpc':'2.0',
+  'id':'test',
+  'method':'sendDelayedTransaction'
+}
+```
+
+Output example:
+
+```
+{
+	"id":"1",
+	"jsonrpc":"2.0",
+	"result": {}
+}
+```
+
+==Get delayed transaction hashes==
+
+'''getDelayedTransactionHashes()''' method returns hashes of delayed transactions.
+
+No input.
+
+Output:
+
+Output: 
+
+{| cellspacing="0" cellpadding="5" border="1"
+! Argument
+! Description
+! Format
+! Example
+|-
+| transactionHashes
+| Array of strings, where each string is a transaction hash
+| align="center" | array
+| See below
+|}
+
+Input example:
+
+```
+{
+	"jsonrpc": "2.0", 
+	"id": "1", 
+	"method": "getDelayedTransactionHashes"
+}
+```
+
+Output example:
+
+```
+{  
+  'jsonrpc':'2.0',
+  'id':'test',
+  'result':{  
+           'transactionHashes':[  
+               "957dcbf54f327846ea0c7a16b2ae8c24ba3fa8305cc3bbc6424e85e7d358b44b",
+               "25bb751814dd39bf46c972bd760e7516e34200f5e5dd02fda696671e11201f78"
+           ],
+        }
+     ]
+  }
+}
+```
+
+==Delete delayed transaction==
+
+'''deleteDelayedTransaction()''' method deletes a specified delayed transaction.
+
+Input:
+
+{| cellspacing="0" cellpadding="5" border="1"
+! Argument
+! Mandatory
+! Description
+! Format
+! Example
+|-
+| transactionHash
+| align="center" | Yes
+| Valid, existing delayed transaction 
+| align="center" | string
+| c671d1005eaaf7c51b1e23eeec1c899e43fa7a332cdc2bcf1e45b908e23d8837
+|}
+
+Output:
+
+In case of success returns an empty JSON object.
+
+Input example: 
+
+```
+{  
+   'params':{  
+      'transactionHash':'c671d1005eaaf7c51b1e23eeec1c899e43fa7a332cdc2bcf1e45b908e23d8837'
+   },
+   'jsonrpc':'2.0',
+   'id':'test',
+   'method':'deleteDelayedTransaction'
+ }
+```
+
+Output example:
+
+```
+ {
+ 	"id":"1",
+ 	"jsonrpc":"2.0",
+ 	"result": {}
+ }
+```
+
