@@ -391,6 +391,71 @@ Output value example:
  }
 ```
 
+==Create address list==
+
+'''createAddressList()''' method creates additional addresses in your wallet from the provided list of private keys.
+
+Input: 
+
+{| cellspacing="0" cellpadding="5" border="1"
+! Argument
+! Mandatory
+! Description
+! Format
+! Example
+|-
+| align="center" | spendSecretKeys
+| align="center" | Yes
+| Array of strings, where each string is a Private spend key.
+| align="center" | array
+| "spendSecretKeys":[
+"fe44fef481ba7f1a309754fcd2dd783090059b4154cf2c6667d7eac5ce00cc0c",
+"871cf3c3b784959d2b2a0e976328b8b814dc3a381853338471f0fb7c13213801",
+"a7ecbe49b33dd3f13af7c9c704a0818f139fb7b78c0dc3f82e3050788aac9659"
+]
+|}
+
+Output: 
+
+{| cellspacing="0" cellpadding="5" border="1"
+! Argument
+! Description
+! Format
+! Example
+|-
+| addresses
+| Array of strings, where each string is a created address
+| array
+| ["Kbb4JYUXJUEjPAWxuoCyVTTbtVbs32Fp22v3Kby9ziWVLJyYbqSXjadcSrHuZw91eYfQFzRtGfTemReSSMN4kE445fJGbu5","KaAzzYLbBUQUG4a2b1QQVTHsDaEh7TR5UbC7HSBDZqJgFTe3CRhE6pdcSrHuZw91eYfQFzRtGfTemReSSMN4kE445gSzDQv","KiFxnevgyWcE6MuTCcqyryFoMyTtMqGvEU4zsULJgWxdSLDm6tvHdDFcSrHuZw91eYfQFzRtGfTemReSSMN4kE445e1uh9P"]
+|}
+
+
+Input value example:
+```
+{
+  "jsonrpc": "2.0",
+  "id": "test",
+  "method": "createAddressList",
+  "params":{
+  "spendSecretKeys":["fe44fef481ba7f1a309754fcd2dd783090059b4154cf2c6667d7eac5ce00cc0c", "871cf3c3b784959d2b2a0e976328b8b814dc3a381853338471f0fb7c13213801", "a7ecbe49b33dd3f13af7c9c704a0818f139fb7b78c0dc3f82e3050788aac9659"]
+  }
+}
+```
+Output value example:
+```
+{
+  "id": "test",
+  "jsonrpc": "2.0",
+    "result": {
+    "addresses": [
+      "Kbb4JYUXJUEjPAWxuoCyVTTbtVbs32Fp22v3Kby9ziWVLJyYbqSXjadcSrHuZw91eYfQFzRtGfTemReSSMN4kE445fJGbu5",
+      "KaAzzYLbBUQUG4a2b1QQVTHsDaEh7TR5UbC7HSBDZqJgFTe3CRhE6pdcSrHuZw91eYfQFzRtGfTemReSSMN4kE445gSzDQv",
+      "KiFxnevgyWcE6MuTCcqyryFoMyTtMqGvEU4zsULJgWxdSLDm6tvHdDFcSrHuZw91eYfQFzRtGfTemReSSMN4kE445e1uh9P"
+    ],
+  }
+}
+```
+
 ==Delete address==
 
 '''deleteAddress()''' method deletes a specified address. 
