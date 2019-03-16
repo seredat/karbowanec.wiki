@@ -42,20 +42,20 @@ No output in case of success.
 Input value example:
 ```
  {  
-   'params':{  
-      'viewSecretKey':'4a2583e42d010e8aabfed22743789569714196246bf01b5f2fec35af9232d907'
+   "params":{  
+      "viewSecretKey":"4a2583e42d010e8aabfed22743789569714196246bf01b5f2fec35af9232d907"
    },
-   'jsonrpc':'2.0',
-   'id':'test',
-   'method':'reset'
+   "jsonrpc":"2.0",
+   "id":"test",
+   "method":"reset"
  }
 ```
 Output value example:
 ```
  {  
-   'jsonrpc':'2.0',
-   'id':'test',
-   'result':{  
+   "jsonrpc":"2.0",
+   "id":"test",
+   "result":{  
    }
  }
 ```
@@ -107,11 +107,11 @@ Output:
 Input example:
 ```
  {  
-   'params':{  
+   "params":{  
    },
-   'jsonrpc':'2.0',
-   'id':'test',
-   'method':'getStatus'
+   "jsonrpc":"2.0",
+   "id":"test",
+   "method":"getStatus"
  }
 ```
 Output example:
@@ -143,19 +143,19 @@ No output in case of success.
 Input value example:
 ```
  {  
-   'params':{  
+   "params":{  
    },
-   'jsonrpc':'2.0',
-   'id':'test',
-   'method':'save'
+   "jsonrpc":"2.0",
+   "id":"test",
+   "method":"save"
  }
 ```
 Output value example:
 ```
  {  
-   'jsonrpc':'2.0',
-   'id':'test',
-   'result':{  
+   "jsonrpc":"2.0",
+   "id":"test",
+   "result":{  
    }
  }
 ```
@@ -229,21 +229,21 @@ Output:
 Input Example:
 ```
  {  
-   'params':{  
+   "params":{  
    },
-   'jsonrpc':'2.0',
-   'id':'test',
-   'method':'getViewKey'
+   "jsonrpc":"2.0",
+   "id":"test",
+   "method":"getViewKey"
  }
 ```
 
 Return value example:
 ```
  {  
-   'jsonrpc':'2.0',
-   'id':'test',
-   'result':{  
-      'viewSecretKey':'4a2583e42d010e8aabfed22743789569714196246bf01b5f2fec35af9232d907'
+   "jsonrpc":"2.0",
+   "id":"test",
+   "result":{  
+      "viewSecretKey":"4a2583e42d010e8aabfed22743789569714196246bf01b5f2fec35af9232d907"
    }
  }
 ```
@@ -292,25 +292,82 @@ Output:
 Input Example:
 ```
  {  
-   'params':{  
-      'address':'KfXkT5VmdqmA7bWqSH37p87hSXBdTpTogN4mGHPARUSJaLse6jbXaVbVkLs3DwcmuD88xfu835Zvh6qBPCUXw6CHK8koDCt'
+   "params":{  
+      "address":"KfXkT5VmdqmA7bWqSH37p87hSXBdTpTogN4mGHPARUSJaLse6jbXaVbVkLs3DwcmuD88xfu835Zvh6qBPCUXw6CHK8koDCt"
    },
-   'jsonrpc':'2.0',
-   'id':'test',
-   'method':'getSpendKeys'
+   "jsonrpc":"2.0",
+   "id":"test",
+   "method":"getSpendKeys"
  }
 ```
 
 Return value example:
 ```
  {  
-   'jsonrpc':'2.0',
-   'id':'test',
-   'result':{  
-      'spendSecretKey':'4a2583e42d010e8aabfed22743789569714196246bf01b5f2fec35af9232d907'
-      'spendPublicKey':'4a2583e42d010e8aabfed22743789569714196246bf01b5f2fec35af9232d907'
+   "jsonrpc":"2.0",
+   "id":"test",
+   "result":{  
+      "spendSecretKey":"4a2583e42d010e8aabfed22743789569714196246bf01b5f2fec35af9232d907"
+      "spendPublicKey":"4a2583e42d010e8aabfed22743789569714196246bf01b5f2fec35af9232d907"
    }
  }
+```
+
+==Get mnemonic seed==
+
+'''getMnemonicSeed()''' method returns your first address' spend key and derived from this spend key common private view key of the container if it was created with option `--deterministic`.
+
+
+{| cellspacing="0" cellpadding="5" border="1"
+! Argument
+! Mandatory
+! Description
+! Format
+! Example
+|-
+| address
+| Yes
+| Valid deterministic address that exists in this container
+| string
+| KfXkT5VmdqmA7bWqSH37p87hSXBdTpTogN4mGHPARUSJaLse6jbXaVbVkLs3DwcmuD88xfu835Zvh6qBPCUXw6CHK8koDCt
+|}
+
+Output: 
+
+{| cellspacing="0" cellpadding="5" border="1"
+! Argument
+! Description
+! Format
+! Example
+|-
+| mnemonicSeed
+| Mnemonic seed consisting of 25 words
+| string
+| testing sifting swallow pastry skin rogue jaded extra ...
+|}
+
+
+Input Example:
+```
+ {  
+   "params":{  
+      "address":"KfXkT5VmdqmA7bWqSH37p87hSXBdTpTogN4mGHPARUSJaLse6jbXaVbVkLs3DwcmuD88xfu835Zvh6qBPCUXw6CHK8koDCt"
+   },
+   "jsonrpc":"2.0",
+   "id":"test",
+   "method":"getMnemonicSeed"
+ }
+```
+
+Return value example:
+```
+{
+  "id": "test",
+  "jsonrpc": "2.0",
+  "result": {
+    "mnemonicSeed": "testing sifting swallow pastry skin rogue jaded extra  ..."
+  }
+}
 ```
 
 ==Get addresses==
@@ -339,22 +396,22 @@ Output:
 Input example:
 ```
  {  
-   'params':{  
+   "params":{  
    },
-   'jsonrpc':'2.0',
-   'id':'test',
-   'method':'getAddresses'
+   "jsonrpc":"2.0",
+   "id":"test",
+   "method":"getAddresses"
  }
 ```
 Output example:
 ```
  {  
-   'jsonrpc':'2.0',
-   'id':'test',
-   'result':{  
-      'addresses':[  
-         'KfXkT5VmdqmA7bWqSH37p87hSXBdTpTogN4mGHPARUSJaLse6jbXaVbVkLs3DwcmuD88xfu835Zvh6qBPCUXw6CHK8koDCt',
-         'KfXkT5VmdqmA7bWqSH37p87hSXBdTpTogN4mGHPARUSJaLse6jbXaVbVkLs3DwcmuD88xfu835Zvh6qBPCUXw6CHK8koDCt'
+   "jsonrpc":"2.0",
+   "id":"test",
+   "result":{  
+      "addresses":[  
+         "KfXkT5VmdqmA7bWqSH37p87hSXBdTpTogN4mGHPARUSJaLse6jbXaVbVkLs3DwcmuD88xfu835Zvh6qBPCUXw6CHK8koDCt",
+         "KfXkT5VmdqmA7bWqSH37p87hSXBdTpTogN4mGHPARUSJaLse6jbXaVbVkLs3DwcmuD88xfu835Zvh6qBPCUXw6CHK8koDCt"
       ]
    }
  }
@@ -416,20 +473,20 @@ Output:
 Input value example:
 ```
  {  
-   'params':{  
+   "params":{  
    },
-   'jsonrpc':'2.0',
-   'id':'test',
-   'method':'createAddress'
+   "jsonrpc":"2.0",
+   "id":"test",
+   "method":"createAddress"
  }
 ```
 Output value example:
 ```
  {  
-   'jsonrpc':'2.0',
-   'id':'test',
-   'result':{  
-      'address':'KfXkT5VmdqmA7bWqSH37p87hSXBdTpTogN4mGHPARUSJaLse6jbXaVbVkLs3DwcmuD88xfu835Zvh6qBPCUXw6CHK8koDCt'
+   "jsonrpc":"2.0",
+   "id":"test",
+   "result":{  
+      "address":"KfXkT5VmdqmA7bWqSH37p87hSXBdTpTogN4mGHPARUSJaLse6jbXaVbVkLs3DwcmuD88xfu835Zvh6qBPCUXw6CHK8koDCt"
    }
  }
 ```
@@ -536,20 +593,20 @@ In case of success returns an empty JSON object.
 Input example:
 ```
  {  
-   'params':{  
-      'address':'KfXkT5VmdqmA7bWqSH37p87hSXBdTpTogN4mGHPARUSJaLse6jbXaVbVkLs3DwcmuD88xfu835Zvh6qBPCUXw6CHK8koDCt'
+   "params":{  
+      "address":"KfXkT5VmdqmA7bWqSH37p87hSXBdTpTogN4mGHPARUSJaLse6jbXaVbVkLs3DwcmuD88xfu835Zvh6qBPCUXw6CHK8koDCt"
    },
-   'jsonrpc':'2.0',
-   'id':'test',
-   'method':'deleteAddress'
+   "jsonrpc":"2.0",
+   "id":"test",
+   "method":"deleteAddress"
  }
 ```
 Output example:
 ```
  {  
-   'jsonrpc':'2.0',
-   'id':'test',
-   'result':{  
+   "jsonrpc":"2.0",
+   "id":"test",
+   "result":{  
    }
  }
 ```
@@ -602,22 +659,22 @@ Output:
 Input example:
 ```
  {  
-   'params':{  
-      'address':'KfXkT5VmdqmA7bWqSH37p87hSXBdTpTogN4mGHPARUSJaLse6jbXaVbVkLs3DwcmuD88xfu835Zvh6qBPCUXw6CHK8koDCt'
+   "params":{  
+      "address":"KfXkT5VmdqmA7bWqSH37p87hSXBdTpTogN4mGHPARUSJaLse6jbXaVbVkLs3DwcmuD88xfu835Zvh6qBPCUXw6CHK8koDCt"
    },
-   'jsonrpc':'2.0',
-   'id':'test',
-   'method':'getBalance'
+   "jsonrpc":"2.0",
+   "id":"test",
+   "method":"getBalance"
  }
 ```
 Output example:
 ```
  {  
-   'jsonrpc':'2.0',
-   'id':'test',
-   'result':{  
-      'lockedAmount':210,
-      'availableBalance':110
+   "jsonrpc":"2.0",
+   "id":"test",
+   "result":{  
+      "lockedAmount":210,
+      "availableBalance":110
    }
  }
 ```
@@ -669,33 +726,33 @@ Output:
 Input example:
 ```
  {  
-   'params':{  
-      'blockCount':11,
-      'firstBlockIndex':0
+   "params":{  
+      "blockCount":11,
+      "firstBlockIndex":0
    },
-   'jsonrpc':'2.0',
-   'id':'test',
-   'method':'getBlockHashes'
+   "jsonrpc":"2.0",
+   "id":"test",
+   "method":"getBlockHashes"
  }
 ```
 Output example:
 ```
  {  
-   'jsonrpc':'2.0',
-   'id':'test',
-   'result':{  
-      'blockHashes':[  
-         '8a6f1cb7ed7a9db4751d7b283a0482baff20567173dbfae136c9bceb188e51c4',
-         '657cd1c33df7f4250d581c97db665cb4a1856ebfadd6efabaeab745c2c76b1be',
-         '21047174f74576b6722e72646d7bd553e17d7c9f07fef05151bb1f9df7ed9dd8',
-         '504b9bfb2cd34531551cb2d68ea3e34e030d991164589ba7ed24e16fed3ea374',
-         'd9d36b5226d11b2cf60e3cf2038b21032c4ac753eabc32fbdd506158f95a69ca',
-         '171be105f8e39729838144c78ced336d0ebc29a4bd2c7a22901c0e8c0eaabb42',
-         '5f7933bd0257649a44e571d59a9f4083297acbdd338c1c0094a7226ade8d0f0f',
-         '967fd52a57e8193f56329bb37abdddce717098429f62c00776342c605a28e19b',
-         '6b1a21634a3d72821c43a244af16098eba7c0a59a2e409efa38bd420702f7594',
-         '7bb5ca944c5f916f80d50246f48789cc4605efd166efc2308553fe0d208fbe12',
-         '83dfef7c288121d87e60f52c74d3da6b422d4b8581ce732ef8b54273bd6c4f45'
+   "jsonrpc":"2.0",
+   "id":"test",
+   "result":{  
+      "blockHashes":[  
+         "8a6f1cb7ed7a9db4751d7b283a0482baff20567173dbfae136c9bceb188e51c4",
+         "657cd1c33df7f4250d581c97db665cb4a1856ebfadd6efabaeab745c2c76b1be",
+         "21047174f74576b6722e72646d7bd553e17d7c9f07fef05151bb1f9df7ed9dd8",
+         "504b9bfb2cd34531551cb2d68ea3e34e030d991164589ba7ed24e16fed3ea374",
+         "d9d36b5226d11b2cf60e3cf2038b21032c4ac753eabc32fbdd506158f95a69ca",
+         "171be105f8e39729838144c78ced336d0ebc29a4bd2c7a22901c0e8c0eaabb42",
+         "5f7933bd0257649a44e571d59a9f4083297acbdd338c1c0094a7226ade8d0f0f",
+         "967fd52a57e8193f56329bb37abdddce717098429f62c00776342c605a28e19b",
+         "6b1a21634a3d72821c43a244af16098eba7c0a59a2e409efa38bd420702f7594",
+         "7bb5ca944c5f916f80d50246f48789cc4605efd166efc2308553fe0d208fbe12",
+         "83dfef7c288121d87e60f52c74d3da6b422d4b8581ce732ef8b54273bd6c4f45"
       ]
    }
  }
@@ -704,7 +761,7 @@ Output example:
 
 ==Get transaction hashes==
 
-'''*getTransactionHashes()'''* method returns an array of block and transaction hashes.
+'''getTransactionHashes()''' method returns an array of block and transaction hashes.
 
 Transaction consists of transfers. Transfer is an amount-address pair. There could be several transfers in a single transaction.
 
@@ -776,31 +833,31 @@ Output:
 Input example:
 ```
  {  
-   'params':{  
-      'blockCount':100,
-      'firstBlockIndex':0,
-      'addresses':[  
-         'KfXkT5VmdqmA7bWqSH37p87hSXBdTpTogN4mGHPARUSJaLse6jbXaVbVkLs3DwcmuD88xfu835Zvh6qBPCUXw6CHK8koDCt'
+   "params":{  
+      "blockCount":100,
+      "firstBlockIndex":0,
+      "addresses":[  
+         "KfXkT5VmdqmA7bWqSH37p87hSXBdTpTogN4mGHPARUSJaLse6jbXaVbVkLs3DwcmuD88xfu835Zvh6qBPCUXw6CHK8koDCt"
       ]
    },
-   'jsonrpc':'2.0',
-   'id':'test',
-   'method':'getTransactionHashes'
+   "jsonrpc":"2.0",
+   "id":"test",
+   "method":"getTransactionHashes"
  }
 ```
 Output example:
 ```
  {  
-   'jsonrpc':'2.0',
-   'id':'test',
-   'result':{  
-      'items':[  
+   "jsonrpc":"2.0",
+   "id":"test",
+   "result":{  
+      "items":[  
          {  
-            'transactionHashes':[  
+            "transactionHashes":[  
                 957dcbf54f327846ea0c7a16b2ae8c24ba3fa8305cc3bbc6424e85e7d358b44b
                 25bb751814dd39bf46c972bd760e7516e34200f5e5dd02fda696671e11201f78
             ],
-            'blockHash':'8a6f1cb7ed7a9db4751d7b283a0482baff20567173dbfae136c9bceb188e51c4'
+            "blockHash":"8a6f1cb7ed7a9db4751d7b283a0482baff20567173dbfae136c9bceb188e51c4"
          }
       ]
    }
@@ -894,73 +951,73 @@ Output:
 Input example:
 ```
  {  
-   'params':{  
-      'blockCount':1000,
-      'firstBlockIndex':1,
-      'addresses':[  
-         'KfXkT5VmdqmA7bWqSH37p87hSXBdTpTogN4mGHPARUSJaLse6jbXaVbVkLs3DwcmuD88xfu835Zvh6qBPCUXw6CHK8koDCt',
-         'KegWNCZv8CQ5YoUZFLAUpxQhHt9FAo5KhXBEaHGTeaDD1t5ZZsKoEMQ8sgUMcyKbwpFJGaaY73Bwf3bUXVLsgAZa7nCv85k',
-         'KiQ5AonXm7saDTsNEi9uJsb5HswnafrsVLn2vWT1PGGTi1KFbJypdqs7xWrdU54ieXcdQtiV1bDAcVZjYjwFg41v9v7x869'
+   "params":{  
+      "blockCount":1000,
+      "firstBlockIndex":1,
+      "addresses":[  
+         "KfXkT5VmdqmA7bWqSH37p87hSXBdTpTogN4mGHPARUSJaLse6jbXaVbVkLs3DwcmuD88xfu835Zvh6qBPCUXw6CHK8koDCt",
+         "KegWNCZv8CQ5YoUZFLAUpxQhHt9FAo5KhXBEaHGTeaDD1t5ZZsKoEMQ8sgUMcyKbwpFJGaaY73Bwf3bUXVLsgAZa7nCv85k",
+         "KiQ5AonXm7saDTsNEi9uJsb5HswnafrsVLn2vWT1PGGTi1KFbJypdqs7xWrdU54ieXcdQtiV1bDAcVZjYjwFg41v9v7x869"
       ],
-      paymentId:'somePaymentId'
+      paymentId:"somePaymentId"
    },
-   'jsonrpc':'2.0',
-   'id':'test',
-   'method':'getTransactions'
+   "jsonrpc":"2.0",
+   "id":"test",
+   "method":"getTransactions"
  }
 ```
 Output example:
 ```
  {  
-   'jsonrpc':'2.0',
-   'id':'test',
-   'result':{  
-      'items':[  
+   "jsonrpc":"2.0",
+   "id":"test",
+   "result":{  
+      "items":[  
          {  
-            'blockHash':'01bd06ca731914f27e143bbb902ce0bc05bff13d76faa027ea817e68f217488c',
-            'transactions':[  
+            "blockHash":"01bd06ca731914f27e143bbb902ce0bc05bff13d76faa027ea817e68f217488c",
+            "transactions":[  
                {  
-                  'fee':-70368475742208,
-                  'extra':'0127cea59bfadc49aa02ed4a225936671e55607b5241621abca2a5e14405906dbb',
-                  'timestamp':1446029698,
-                  'blockIndex':1,
-                  'state':0,
-                  'transactionHash':'06ec210a8359f253f8b2160a0d6040cf89f2a05a553aaa577b7f508ee5d831f9',
-                  'amount':70368475742208,
-                  'unlockTime':11,
-                  'transfers':[  
+                  "fee":-70368475742208,
+                  "extra":"0127cea59bfadc49aa02ed4a225936671e55607b5241621abca2a5e14405906dbb",
+                  "timestamp":1446029698,
+                  "blockIndex":1,
+                  "state":0,
+                  "transactionHash":"06ec210a8359f253f8b2160a0d6040cf89f2a05a553aaa577b7f508ee5d831f9",
+                  "amount":70368475742208,
+                  "unlockTime":11,
+                  "transfers":[  
                      {  
-                        'amount':70368475742208,
-                        'type':0,
-                        'address':'KfXkT5VmdqmA7bWqSH37p87hSXBdTpTogN4mGHPARUSJaLse6jbXaVbVkLs3DwcmuD88xfu835Zvh6qBPCUXw6CHK8koDCt'
+                        "amount":70368475742208,
+                        "type":0,
+                        "address":"KfXkT5VmdqmA7bWqSH37p87hSXBdTpTogN4mGHPARUSJaLse6jbXaVbVkLs3DwcmuD88xfu835Zvh6qBPCUXw6CHK8koDCt"
                      }
                   ],
-                  'paymentId':'',
-                  'isBase':True
+                  "paymentId":"",
+                  "isBase":True
                }
             ]
          },
          {  
-            'blockHash':'28aa7d32f4274f6387969d7671bd4db98fd871bf0dd510a1df5e2ef4b1d41a35',
-            'transactions':[  
+            "blockHash":"28aa7d32f4274f6387969d7671bd4db98fd871bf0dd510a1df5e2ef4b1d41a35",
+            "transactions":[  
                {  
-                  'fee':-70368207307776,
-                  'extra':'01a8e6e408282b2ddf343e20d5e9aab283723ba10ab7ab7b3131f6981b02a84431',
-                  'timestamp':1446029698,
-                  'blockIndex':2,
-                  'state':0,
-                  'transactionHash':'922d00d2e6eaed63f62d8e3b968cb08b6ea5c555fe0e6af948ab06efe6eb213a',
-                  'amount':70368207307776,
-                  'unlockTime':12,
-                  'transfers':[  
+                  "fee":-70368207307776,
+                  "extra":"01a8e6e408282b2ddf343e20d5e9aab283723ba10ab7ab7b3131f6981b02a84431",
+                  "timestamp":1446029698,
+                  "blockIndex":2,
+                  "state":0,
+                  "transactionHash":"922d00d2e6eaed63f62d8e3b968cb08b6ea5c555fe0e6af948ab06efe6eb213a",
+                  "amount":70368207307776,
+                  "unlockTime":12,
+                  "transfers":[  
                      {  
-                        'amount':70368207307776,
-                        'type':0,
-                        'address':'KfXkT5VmdqmA7bWqSH37p87hSXBdTpTogN4mGHPARUSJaLse6jbXaVbVkLs3DwcmuD88xfu835Zvh6qBPCUXw6CHK8koDCt'
+                        "amount":70368207307776,
+                        "type":0,
+                        "address":"KfXkT5VmdqmA7bWqSH37p87hSXBdTpTogN4mGHPARUSJaLse6jbXaVbVkLs3DwcmuD88xfu835Zvh6qBPCUXw6CHK8koDCt"
                      }
                   ],
-                  'paymentId':'',
-                  'isBase':True
+                  "paymentId":"",
+                  "isBase":True
                }
             ]
          }
@@ -1015,25 +1072,25 @@ Output:
 Input example:
 ```
  {  
-   'params':{  
-      'addresses':[  
-         'KdbDPifEfmQDZAxMxjrkbPPLHtwv1ezGr2GRB3P377ecToxGkrTFTe2EEjAKbhPqA61FPTi14UpkMVMh2pn1et1y8PdDwn4',
-         'KfBV6ryfQdrNFhQ3pwnWw21mKomejKpdVj8diVdu5nAdYh7vft5JcMHjMshEcAqAJGaUSmDvTPKTtSWyGxc52R1c4JFVKUP',
-         'KdA226MT2R3CtZH6oVHVQJ3J1j6HS7ircHNrJMvSb3tRTqnGEBjqojdUHzPKRigkjecw1iwW15qRp4bWvV2dTuz8QNMdAU8'
+   "params":{  
+      "addresses":[  
+         "KdbDPifEfmQDZAxMxjrkbPPLHtwv1ezGr2GRB3P377ecToxGkrTFTe2EEjAKbhPqA61FPTi14UpkMVMh2pn1et1y8PdDwn4",
+         "KfBV6ryfQdrNFhQ3pwnWw21mKomejKpdVj8diVdu5nAdYh7vft5JcMHjMshEcAqAJGaUSmDvTPKTtSWyGxc52R1c4JFVKUP",
+         "KdA226MT2R3CtZH6oVHVQJ3J1j6HS7ircHNrJMvSb3tRTqnGEBjqojdUHzPKRigkjecw1iwW15qRp4bWvV2dTuz8QNMdAU8"
       ]
    },
-   'jsonrpc':'2.0',
-   'id':'test',
-   'method':'getUnconfirmedTransactionHashes'
+   "jsonrpc":"2.0",
+   "id":"test",
+   "method":"getUnconfirmedTransactionHashes"
  }
 ```
 Output example:
 ```
  {  
-   'jsonrpc':'2.0',
-   'id':'test',
-   'result':{  
-      'transactionHashes':[  
+   "jsonrpc":"2.0",
+   "id":"test",
+   "result":{  
+      "transactionHashes":[  
          ...,
          ...,
          ...
@@ -1097,48 +1154,48 @@ Output:
 Input example:
 ```
  {  
-   'params':{  
-      'transactionHash':'92423b0857d36bd172b3f2effbd47ea477bfe0618a50c29d475542c6d5d1b835'
+   "params":{  
+      "transactionHash":"92423b0857d36bd172b3f2effbd47ea477bfe0618a50c29d475542c6d5d1b835"
    },
-   'jsonrpc':'2.0',
-   'id':'test',
-   'method':'getTransaction'
+   "jsonrpc":"2.0",
+   "id":"test",
+   "method":"getTransaction"
  }
 ```
 Output example:
 ```
  {  
-   'jsonrpc':'2.0',
-   'id':'test',
-   'result':{  
-      'transaction':{  
-         'fee':1000000,
-         'extra':'0130b4472974f2deb9fae7d8fd6602b26396379f3fa05cca2430e10e9e60179f42',
-         'timestamp':0,
-         'blockIndex':4294967295,
-         'state':0,
-         'transactionHash':'92423b0857d36bd172b3f2effbd47ea477bfe0618a50c29d475542c6d5d1b835',
-         'amount':-1703701,
-         'unlockTime':0,
-         'transfers':[  
+   "jsonrpc":"2.0",
+   "id":"test",
+   "result":{  
+      "transaction":{  
+         "fee":1000000,
+         "extra":"0130b4472974f2deb9fae7d8fd6602b26396379f3fa05cca2430e10e9e60179f42",
+         "timestamp":0,
+         "blockIndex":4294967295,
+         "state":0,
+         "transactionHash":"92423b0857d36bd172b3f2effbd47ea477bfe0618a50c29d475542c6d5d1b835",
+         "amount":-1703701,
+         "unlockTime":0,
+         "transfers":[  
             {  
-               'amount':123456,
-               'type':0,
-               'address':'KiQxu9U3F7vdGggu4NQ3CKDhk59vMQyMaFbLtu7TU4TdUkNtuJufqpo67r2e5j5p44SBsBBygaRdmeB4gwH9CF1C3zufGWd'
+               "amount":123456,
+               "type":0,
+               "address":"KiQxu9U3F7vdGggu4NQ3CKDhk59vMQyMaFbLtu7TU4TdUkNtuJufqpo67r2e5j5p44SBsBBygaRdmeB4gwH9CF1C3zufGWd"
             },
             {  
-               'amount':234567,
-               'type':0,
-               'address':'KccShmn49D4JZED1g4CM98RpszuMbbDEaYNVpCWjUkDuWPVpo8EEUHaReKeHBmpoNdTENs841QUBRNitFHD7W29oDVfV9ze'
+               "amount":234567,
+               "type":0,
+               "address":"KccShmn49D4JZED1g4CM98RpszuMbbDEaYNVpCWjUkDuWPVpo8EEUHaReKeHBmpoNdTENs841QUBRNitFHD7W29oDVfV9ze"
             },
             {  
-               'amount':345678,
-               'type':0,
-               'address':'KfCPBzzR28edvZqLv6t8XVY98jeK6YEjS3birBPTHjY1hXSFM5k5pjUNSur6UhbP8EaqhZ69PVJF991KqCtYFox7NUSvcjw'
+               "amount":345678,
+               "type":0,
+               "address":"KfCPBzzR28edvZqLv6t8XVY98jeK6YEjS3birBPTHjY1hXSFM5k5pjUNSur6UhbP8EaqhZ69PVJF991KqCtYFox7NUSvcjw"
             }
          ],
-         'paymentId':'',
-         'isBase':False
+         "paymentId":"",
+         "isBase":False
       }
    }
  }
@@ -1235,45 +1292,45 @@ Output:
 Input Example:
 ```
  {  
-   'params':{  
-      'anonymity':0,
-      'fee':1000000,
-      'unlockTime':0,
-      'paymentId':'somePaymentId',
-      'addresses':[  
-         'KbzvFzjQeWCZawinhkDZUKF6pjDv1TLU678poSAEFKWRL3kgWk48sxCN8z6tpfkzMZ82AQyfhiU4uZ66mnU942AHKokr6PG',
-         'KiHzZqEzezyaZCP5AdZ1v6K1dAi5aBrU3E9czrZbS6whPUVDBLPLdqU4aiLviNUFfXMEh2kQwSEJGBNpegY6To4wQ9aBwDU',
-         'KacpStR6z373JoBgBAVoUch9C1Uzbp3p3e95NJkZtcGPe7sJ3AZNzfzL1qzh7zqvekDxvBZepZGqcRsa7MhCmP3NL27GH5V'
+   "params":{  
+      "anonymity":0,
+      "fee":1000000,
+      "unlockTime":0,
+      "paymentId":"somePaymentId",
+      "addresses":[  
+         "KbzvFzjQeWCZawinhkDZUKF6pjDv1TLU678poSAEFKWRL3kgWk48sxCN8z6tpfkzMZ82AQyfhiU4uZ66mnU942AHKokr6PG",
+         "KiHzZqEzezyaZCP5AdZ1v6K1dAi5aBrU3E9czrZbS6whPUVDBLPLdqU4aiLviNUFfXMEh2kQwSEJGBNpegY6To4wQ9aBwDU",
+         "KacpStR6z373JoBgBAVoUch9C1Uzbp3p3e95NJkZtcGPe7sJ3AZNzfzL1qzh7zqvekDxvBZepZGqcRsa7MhCmP3NL27GH5V"
       ],
-      'transfers':[  
+      "transfers":[  
          {  
-            'amount':123456,
-            'address':'KbjVbfZkw5eYMMBBYCEoc3TtMe6yNQgPvSepH1KRqxhc3Pr2VBtFLrtD1E6oQAEbtJQsbJrtqWjMoKo1q5HtKAFdUcYBH41'
+            "amount":123456,
+            "address":"KbjVbfZkw5eYMMBBYCEoc3TtMe6yNQgPvSepH1KRqxhc3Pr2VBtFLrtD1E6oQAEbtJQsbJrtqWjMoKo1q5HtKAFdUcYBH41"
          },
          {  
-            'amount':234567,
-            'address':'Kis97C9AM1PQataUmbpjmXbZz2KSynxgURYb8moceDPXVWBwt4pjGtvAmfY3qmhcrBZgyKfLGnhGCW8LxBHGiDrrC5GLjhD'
+            "amount":234567,
+            "address":"Kis97C9AM1PQataUmbpjmXbZz2KSynxgURYb8moceDPXVWBwt4pjGtvAmfY3qmhcrBZgyKfLGnhGCW8LxBHGiDrrC5GLjhD"
          },
          {  
-            'amount':345678,
-            'address':'KdAzF8benG4aygdY5v5R5j8bLrzN1hSTfb2c8UneNbNW1VB4QnWD7SSPGpne17HGiLhid1VGq73B3Wc6ZWLaq2GZEaw9hrc'
+            "amount":345678,
+            "address":"KdAzF8benG4aygdY5v5R5j8bLrzN1hSTfb2c8UneNbNW1VB4QnWD7SSPGpne17HGiLhid1VGq73B3Wc6ZWLaq2GZEaw9hrc"
          }
       ],
-      'changeAddress':'KbzvFzjQeWCZawinhkDZUKF6pjDv1TLU678poSAEFKWRL3kgWk48sxCN8z6tpfkzMZ82AQyfhiU4uZ66mnU942AHKokr6PG'
+      "changeAddress":"KbzvFzjQeWCZawinhkDZUKF6pjDv1TLU678poSAEFKWRL3kgWk48sxCN8z6tpfkzMZ82AQyfhiU4uZ66mnU942AHKokr6PG"
    },
-   'jsonrpc':'2.0',
-   'id':'test',
-   'method':'sendTransaction'
+   "jsonrpc":"2.0",
+   "id":"test",
+   "method":"sendTransaction"
  }
 ```
 
 Return value example:
 ```
  {  
-   'jsonrpc':'2.0',
-   'id':'test',
-   'result':{  
-      'transactionHash':'93faedc8b8a80a084a02dfeffd163934746c2163f23a1b6022b32423ec9ae08f'
+   "jsonrpc":"2.0",
+   "id":"test",
+   "result":{  
+      "transactionHash":"93faedc8b8a80a084a02dfeffd163934746c2163f23a1b6022b32423ec9ae08f"
    }
  }
 ```
@@ -1330,28 +1387,28 @@ Output:
 Input example:
 ```
  {  
-   'params':{  
-      'threshold':1000000,
-      'addresses':[  
-         'Kis97C9AM1PQataUmbpjmXbZz2KSynxgURYb8moceDPXVWBwt4pjGtvAmfY3qmhcrBZgyKfLGnhGCW8LxBHGiDrrC5GLjhD',
-         'KdAzF8benG4aygdY5v5R5j8bLrzN1hSTfb2c8UneNbNW1VB4QnWD7SSPGpne17HGiLhid1VGq73B3Wc6ZWLaq2GZEaw9hrc',
-         'KbzvFzjQeWCZawinhkDZUKF6pjDv1TLU678poSAEFKWRL3kgWk48sxCN8z6tpfkzMZ82AQyfhiU4uZ66mnU942AHKokr6PG'
+   "params":{  
+      "threshold":1000000,
+      "addresses":[  
+         "Kis97C9AM1PQataUmbpjmXbZz2KSynxgURYb8moceDPXVWBwt4pjGtvAmfY3qmhcrBZgyKfLGnhGCW8LxBHGiDrrC5GLjhD",
+         "KdAzF8benG4aygdY5v5R5j8bLrzN1hSTfb2c8UneNbNW1VB4QnWD7SSPGpne17HGiLhid1VGq73B3Wc6ZWLaq2GZEaw9hrc",
+         "KbzvFzjQeWCZawinhkDZUKF6pjDv1TLU678poSAEFKWRL3kgWk48sxCN8z6tpfkzMZ82AQyfhiU4uZ66mnU942AHKokr6PG"
       ]
    },
-   'jsonrpc':'2.0',
-   'id':'test',
-   'method':'estimateFusion'
+   "jsonrpc":"2.0",
+   "id":"test",
+   "method":"estimateFusion"
  }
 ```
 
 Output example:
 ```
  {
-   'jsonrpc':'2.0',
-   'id':'test',
-   'result':{  
-      'totalOutputCount':1000,
-      'fusionReadyCount':50
+   "jsonrpc":"2.0",
+   "id":"test",
+   "result":{  
+      "totalOutputCount":1000,
+      "fusionReadyCount":50
    }
  }
 ```
@@ -1422,29 +1479,29 @@ Output:
 Input Example:
 ```
  {  
-   'params':{  
-      'anonymity':6,
-      'threshold':1000000,
-      'addresses':[  
-         'Kis97C9AM1PQataUmbpjmXbZz2KSynxgURYb8moceDPXVWBwt4pjGtvAmfY3qmhcrBZgyKfLGnhGCW8LxBHGiDrrC5GLjhD',
-         'KdAzF8benG4aygdY5v5R5j8bLrzN1hSTfb2c8UneNbNW1VB4QnWD7SSPGpne17HGiLhid1VGq73B3Wc6ZWLaq2GZEaw9hrc',
-         'KbzvFzjQeWCZawinhkDZUKF6pjDv1TLU678poSAEFKWRL3kgWk48sxCN8z6tpfkzMZ82AQyfhiU4uZ66mnU942AHKokr6PG'
+   "params":{  
+      "anonymity":6,
+      "threshold":1000000,
+      "addresses":[  
+         "Kis97C9AM1PQataUmbpjmXbZz2KSynxgURYb8moceDPXVWBwt4pjGtvAmfY3qmhcrBZgyKfLGnhGCW8LxBHGiDrrC5GLjhD",
+         "KdAzF8benG4aygdY5v5R5j8bLrzN1hSTfb2c8UneNbNW1VB4QnWD7SSPGpne17HGiLhid1VGq73B3Wc6ZWLaq2GZEaw9hrc",
+         "KbzvFzjQeWCZawinhkDZUKF6pjDv1TLU678poSAEFKWRL3kgWk48sxCN8z6tpfkzMZ82AQyfhiU4uZ66mnU942AHKokr6PG"
       ],
-      'destinationAddress':'Kak1Nwr16RtJ5M4wLVM7bnAXSMgimsgxiQtoSTXSBUrsQHQ6CbLKeXwimHyn2iqorN2DqL2b4HcaiJLvPmRbUMVXJTLqbjT'
+      "destinationAddress":"Kak1Nwr16RtJ5M4wLVM7bnAXSMgimsgxiQtoSTXSBUrsQHQ6CbLKeXwimHyn2iqorN2DqL2b4HcaiJLvPmRbUMVXJTLqbjT"
    },
-   'jsonrpc':'2.0',
-   'id':'test',
-   'method':'sendFusionTransaction'
+   "jsonrpc":"2.0",
+   "id":"test",
+   "method":"sendFusionTransaction"
  }
 ```
 
 Return value example:
 ```
  {  
-   'jsonrpc':'2.0',
-   'id':'test',
-   'result':{  
-      'transactionHash':'93faedc8b8a80a084a02dfeffd163934746c2163f23a1b6022b32423ec9ae08f'
+   "jsonrpc":"2.0",
+   "id":"test",
+   "result":{  
+      "transactionHash":"93faedc8b8a80a084a02dfeffd163934746c2163f23a1b6022b32423ec9ae08f"
    }
  }
 ```
@@ -1614,35 +1671,35 @@ Output:
 Input Example:
 ```
 {  
-  'params':{  
-     'anonymity':0,
-     'fee':1000000,
-     'unlockTime':0,
-     'paymentId':'somePaymentId',
-     'addresses':[  
-        'KcQTbNJrh5kPVu2oJbRGA2AZAjiRdkZDMVuvzirpJD1jirBcZm4LBF5GhBb2Z4ycW8QJ35DcVpx4phx8eYbHKwHbFkKp6HF',
-        'KayLEZuEn35Fk7jxFrSJjACYdiNJUJUZJHqqAjyrxceCQhAemA8BFZjBKpER6zXd7zCUNm1Dw9SKc44cLtFKx8i86UQVN9s',
-        'Kj93UPwkr996gz7YnEbvt2MbdJH9B1LVDerpU3ccei8p7YYU1U6knMFPFLPLu1HqcVRHZWh7w5EgQYjqTZnpDTcZQM8WXh9'
+  "params":{  
+     "anonymity":0,
+     "fee":1000000,
+     "unlockTime":0,
+     "paymentId":"somePaymentId",
+     "addresses":[  
+        "KcQTbNJrh5kPVu2oJbRGA2AZAjiRdkZDMVuvzirpJD1jirBcZm4LBF5GhBb2Z4ycW8QJ35DcVpx4phx8eYbHKwHbFkKp6HF",
+        "KayLEZuEn35Fk7jxFrSJjACYdiNJUJUZJHqqAjyrxceCQhAemA8BFZjBKpER6zXd7zCUNm1Dw9SKc44cLtFKx8i86UQVN9s",
+        "Kj93UPwkr996gz7YnEbvt2MbdJH9B1LVDerpU3ccei8p7YYU1U6knMFPFLPLu1HqcVRHZWh7w5EgQYjqTZnpDTcZQM8WXh9"
      ],
-     'transfers':[  
+     "transfers":[  
         {  
-           'amount':123456,
-           'address':'KhSU5yrrqJXYE77xXXDiybNpvngkGAZ5S4pqfwTDLbPRceaUAuVQasmG5DZfjkhH3n62MMBfTyHGY7W772bTjMZsS6tMtsT'
+           "amount":123456,
+           "address":"KhSU5yrrqJXYE77xXXDiybNpvngkGAZ5S4pqfwTDLbPRceaUAuVQasmG5DZfjkhH3n62MMBfTyHGY7W772bTjMZsS6tMtsT"
         },
         {  
-           'amount':234567,
-           'address':'KengGF55Xgo48K6Z5qwfgF3zFMve4gaFy6GyifShHndjLeDn4Mb2PHrR2CYCUKfneRSvFujPHoeZwbMdTziCXw2jDwhThy3'
+           "amount":234567,
+           "address":"KengGF55Xgo48K6Z5qwfgF3zFMve4gaFy6GyifShHndjLeDn4Mb2PHrR2CYCUKfneRSvFujPHoeZwbMdTziCXw2jDwhThy3"
         },
         {  
-           'amount':345678,
-           'address':'Ka6VdMqB6XuLwvMyJsfBakaD3FzxJ1EFDcM3fHx96SvKbPZUcMVTtTsQuB3LxVBfKaYh1jTNNfyvJEKrGoysWyUZKTPv6hL'
+           "amount":345678,
+           "address":"Ka6VdMqB6XuLwvMyJsfBakaD3FzxJ1EFDcM3fHx96SvKbPZUcMVTtTsQuB3LxVBfKaYh1jTNNfyvJEKrGoysWyUZKTPv6hL"
         }
      ],
-     'changeAddress':'KcQTbNJrh5kPVu2oJbRGA2AZAjiRdkZDMVuvzirpJD1jirBcZm4LBF5GhBb2Z4ycW8QJ35DcVpx4phx8eYbHKwHbFkKp6HF'
+     "changeAddress":"KcQTbNJrh5kPVu2oJbRGA2AZAjiRdkZDMVuvzirpJD1jirBcZm4LBF5GhBb2Z4ycW8QJ35DcVpx4phx8eYbHKwHbFkKp6HF"
   },
-  'jsonrpc':'2.0',
-  'id':'test',
-  'method':'createDelayedTransaction'
+  "jsonrpc":"2.0",
+  "id":"test",
+  "method":"createDelayedTransaction"
 }
 ```
 
@@ -1650,10 +1707,10 @@ Return value example:
 
 ```
 {  
-  'jsonrpc':'2.0',
-  'id':'test',
-  'result':{  
-     'transactionHash':'93faedc8b8a80a084a02dfeffd163934746c2163f23a1b6022b32423ec9ae08f'
+  "jsonrpc":"2.0",
+  "id":"test",
+  "result":{  
+     "transactionHash":"93faedc8b8a80a084a02dfeffd163934746c2163f23a1b6022b32423ec9ae08f"
   }
 }
 ```
@@ -1686,12 +1743,12 @@ Input example:
 
 ```
 {  
-  'params':{  
-     'transactionHash':'c671d1005eaaf7c51b1e23eeec1c899e43fa7a332cdc2bcf1e45b908e23d8837'
+  "params":{  
+     "transactionHash":"c671d1005eaaf7c51b1e23eeec1c899e43fa7a332cdc2bcf1e45b908e23d8837"
   },
-  'jsonrpc':'2.0',
-  'id':'test',
-  'method':'sendDelayedTransaction'
+  "jsonrpc":"2.0",
+  "id":"test",
+  "method":"sendDelayedTransaction"
 }
 ```
 
@@ -1712,8 +1769,6 @@ Output example:
 No input.
 
 Output:
-
-Output: 
 
 {| cellspacing="0" cellpadding="5" border="1"
 ! Argument
@@ -1741,10 +1796,10 @@ Output example:
 
 ```
 {  
-  'jsonrpc':'2.0',
-  'id':'test',
-  'result':{  
-           'transactionHashes':[  
+  "jsonrpc":"2.0",
+  "id":"test",
+  "result":{  
+           "transactionHashes":[  
                "957dcbf54f327846ea0c7a16b2ae8c24ba3fa8305cc3bbc6424e85e7d358b44b",
                "25bb751814dd39bf46c972bd760e7516e34200f5e5dd02fda696671e11201f78"
            ],
@@ -1782,12 +1837,12 @@ Input example:
 
 ```
 {  
-   'params':{  
-      'transactionHash':'c671d1005eaaf7c51b1e23eeec1c899e43fa7a332cdc2bcf1e45b908e23d8837'
+   "params":{  
+      "transactionHash":"c671d1005eaaf7c51b1e23eeec1c899e43fa7a332cdc2bcf1e45b908e23d8837"
    },
-   'jsonrpc':'2.0',
-   'id':'test',
-   'method':'deleteDelayedTransaction'
+   "jsonrpc":"2.0",
+   "id":"test",
+   "method":"deleteDelayedTransaction"
  }
 ```
 
