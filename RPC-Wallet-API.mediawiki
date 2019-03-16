@@ -160,6 +160,49 @@ Output value example:
  }
 ```
 
+==Export==
+
+'''export()''' method allows you to export your wallet to the container file.
+
+
+Input. 
+
+{| cellspacing="0" cellpadding="5" border="1"
+! Argument
+! Mandatory
+! Description
+! Format
+! Example
+|-
+| fileName
+| align="center" | Yes
+| Filename of container
+| string
+| FileName.wallet
+|}
+
+No output in case of success.
+
+Input value example:
+```
+{
+  "jsonrpc": "2.0",
+  "id": "test",
+  "method": "export",
+  "params":{
+  "fileName":"FileName.wallet"
+  }
+}
+```
+Output value example:
+```
+{
+"id": "test",
+"jsonrpc": "2.0",
+"result": {}
+}
+```
+
 ==Get view key==
 
 '''getViewKey()''' method returns your view key.
