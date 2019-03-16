@@ -413,6 +413,12 @@ Input:
 "871cf3c3b784959d2b2a0e976328b8b814dc3a381853338471f0fb7c13213801",
 "a7ecbe49b33dd3f13af7c9c704a0818f139fb7b78c0dc3f82e3050788aac9659"
 ]
+|-
+| align="center" | reset | 
+| align="center" | No
+| Determines whether reset wallet or not on address creation with spendKey. By default is true - do reset (old behavior)
+| align="center" | boolean
+| align="center" |
 |}
 
 Output: 
@@ -437,7 +443,8 @@ Input value example:
   "id": "test",
   "method": "createAddressList",
   "params":{
-  "spendSecretKeys":["fe44fef481ba7f1a309754fcd2dd783090059b4154cf2c6667d7eac5ce00cc0c", "871cf3c3b784959d2b2a0e976328b8b814dc3a381853338471f0fb7c13213801", "a7ecbe49b33dd3f13af7c9c704a0818f139fb7b78c0dc3f82e3050788aac9659"]
+  "reset":false,
+"spendSecretKeys":["fe44fef481ba7f1a309754fcd2dd783090059b4154cf2c6667d7eac5ce00cc0c", "871cf3c3b784959d2b2a0e976328b8b814dc3a381853338471f0fb7c13213801", "a7ecbe49b33dd3f13af7c9c704a0818f139fb7b78c0dc3f82e3050788aac9659"]
   }
 }
 ```
