@@ -9,20 +9,19 @@ groupadd karbo
 usermod -a -G karbo karbo
 su karbo
 cd
-sudo mkdir /opt/karbo/
-sudo chgrp -R karbo /opt/karbo/
-sudo chmod -R 770 /opt/karbo/
+mkdir KARBO
 ```
 
-2. Download latest linux version of karbowanec:
+2. Download latest linux version of karbowanec:  
+This one is for Linux 18.04, if you have other version, find a corresponding release at https://github.com/seredat/karbowanec/releases/
 ```
-wget https://github.com/seredat/karbowanec/releases/download/v.1.6.3/karbowanec-xenial-1.6.3_linux_x86_64.zip
+wget https://github.com/seredat/karbowanec/releases/download/v.1.6.5/karbowanec-bionic-1.6.5_linux_x86_64.zip
 ```
 
 3. Unpack it to directory _/opt/karbo/_:
 ```
-unzip -j karbowanec-xenial-1.6.3_linux_x86_64.zip -d /opt/karbo/
-rm karbowanec-xenial-1.6.3_linux_x86_64.zip
+unzip -j karbowanec-bionic-1.6.5_linux_x86_64.zip -d KARBO
+rm karbowanec-bionic-1.6.5_linux_x86_64.zip
 ```
 
 4. Create log file and add permision to write it:
@@ -34,7 +33,7 @@ sudo chmod -R 770 /var/log/karbowanecd
 
 5. You should pre-download blockchain bootstrap to speed-up process:
 ```
-cd /opt/karbo/
+cd KARBO
 mkdir .karbowanec
 cd .karbowanec
 wget https://bootstrap.karbo.io/blockchain-$(date "+%Y-%m-%d").tar.gz
@@ -63,16 +62,27 @@ systemctl enable ufw
 ufw status
 ```
 
+Retun to `karbo`
+```
+su karbo
+cd
+```
+
 7. Lets check if everything is ok. Try to run daemon with _karbo_ user permission and wait for SYNCHRONIZED OK.
 Do not forget to change address to your wallet!
 ```
-sudo -u karbo /opt/karbo/karbowanecd --data-dir=/opt/karbo/.karbowanec --log-file=/var/log/karbowanecd --restricted-rpc --enable-cors=* --enable-blockchain-indexes --rpc-bind-ip=0.0.0.0 --rpc-bind-port=32348 --fee-address=KaAxHCPtJaFGDq4xLn3fASf3zVrAmqyE4359zn3r3deVjCeM3CYq7K4Y1pkfZkjfRd1W2VPXVZdA5RBdpc4Vzamo1H4F5qZ
+sudo -u karbo KARBO/karbowanecd --data-dir=KARBO/.karbowanec --log-file=/var/log/karbowanecd --restricted-rpc --enable-cors=* --enable-blockchain-indexes --rpc-bind-ip=0.0.0.0 --rpc-bind-port=32348 --fee-address=KixW1oDMYMyabY6CdwS13fQuUwmUeXTPThF9s9JfDggbXSQGnZXkrP9LvcJtV9x7qb2pLsSobkXWXCrPsGGeC1V6VPBhPva
 ```
 After that, stop it via entering `exit` inside daemon session.
 
 If you facing errors, you could run Karbo node with debug:
 ```
-sudo -u karbo /opt/karbo/karbowanecd --restricted-rpc --enable-cors=*  --enable-blockchain-indexes --rpc-bind-ip=0.0.0.0 --rpc-bind-port=32348 --log-level=4 --fee-address=KaAxHCPtJaFGDq4xLn3fASf3zVrAmqyE4359zn3r3deVjCeM3CYq7K4Y1pkfZkjfRd1W2VPXVZdA5RBdpc4Vzamo1H4F5qZ
+sudo -u karbo KARBO/karbowanecd --data-dir=KARBO/.karbowanec --log-file=/var/log/karbowanecd --restricted-rpc --enable-cors=*  --enable-blockchain-indexes --rpc-bind-ip=0.0.0.0 --rpc-bind-port=32348 --log-level=4 --fee-address=KixW1oDMYMyabY6CdwS13fQuUwmUeXTPThF9s9JfDggbXSQGnZXkrP9LvcJtV9x7qb2pLsSobkXWXCrPsGGeC1V6VPBhPva
+```
+
+Exit to `root`
+```
+exit
 ```
 
 8. To autostart _karbowanecd_ daemon, we need to create service file in _/etc/systemd/system_:
@@ -88,7 +98,7 @@ After=syslog.target
 
 [Service]
 User=karbo
-ExecStart=/opt/karbo/karbowanecd --data-dir=/opt/karbo/.karbowanec --log-file=/var/log/karbowanecd --restricted-rpc --enable-cors=*  --enable-blockchain-indexes --rpc-bind-ip=0.0.0.0 --rpc-bind-port=32348 --fee-address=KaAxHCPtJaFGDq4xLn3fASf3zVrAmqyE4359zn3r3deVjCeM3CYq7K4Y1pkfZkjfRd1W2VPXVZdA5RBdpc4Vzamo1H4F5qZ
+ExecStart=/home/karbo/KARBO/karbowanecd --data-dir=/home/karbo/KARBO/.karbowanec --log-file=/var/log/karbowanecd --restricted-rpc --enable-cors=*  --enable-blockchain-indexes --rpc-bind-ip=0.0.0.0 --rpc-bind-port=32348 --fee-address=KixW1oDMYMyabY6CdwS13fQuUwmUeXTPThF9s9JfDggbXSQGnZXkrP9LvcJtV9x7qb2pLsSobkXWXCrPsGGeC1V6VPBhPva
 SuccessExitStatus=143
 
 [Install]
@@ -106,52 +116,50 @@ systemctl start karbowanecd.service
 
 10. Check service status:
 ```
-systemctl status karbowanecd.service
-```
-
-```
+root@mega:~# systemctl status karbowanecd.service
 ● karbowanecd.service - karbowanecd
-   Loaded: loaded (/etc/systemd/system/karbowanecd.service; enabled; vendor pres
-   Active: active (running) since Sat 2019-03-09 11:08:52 UTC; 7s ago
+   Loaded: loaded (/etc/systemd/system/karbowanecd.service; enabled; vendor preset: enabled)
+   Active: active (running) since Wed 2019-07-03 15:20:34 CEST; 4s ago
      Docs: http://karbo.io
- Main PID: 3192 (karbowanecd)
+ Main PID: 23749 (karbowanecd)
     Tasks: 1 (limit: 4915)
    CGroup: /system.slice/karbowanecd.service
-           └─3192 /opt/karbo/karbowanecd --data-dir=/opt/karbo/.karbowanec --log
+           └─23749 /home/karbo/KARBO/karbowanecd --data-dir=/home/karbo/KARBO/.karbowanec --log-file=/var/log/karbowanecd --restricted-rpc --enable-cors=* --enable-blockchain-indexes --rpc-bind-ip=0.0.0.0 --rpc-bind-port=32348 --
 
-Mar 09 11:08:52 karbonode.top systemd[1]: Started karbowanecd.
-Mar 09 11:08:52 karbonode.top karbowanecd[3192]: 2019-Mar-09 11:08:52.300038
-Mar 09 11:08:52 karbonode.top karbowanecd[3192]:
-Mar 09 11:08:52 karbonode.top karbowanecd[3192]:   _|    _|    _|_|    _|_|_
-Mar 09 11:08:52 karbonode.top karbowanecd[3192]:   _|  _|    _|    _|  _|
-Mar 09 11:08:52 karbonode.top karbowanecd[3192]:   _|_|      _|_|_|_|  _|_|_
-Mar 09 11:08:52 karbonode.top karbowanecd[3192]:   _|  _|    _|    _|  _|
-Mar 09 11:08:52 karbonode.top karbowanecd[3192]:   _|    _|  _|    _|  _|
-Mar 09 11:08:52 karbonode.top karbowanecd[3192]:
+Jul 03 15:20:34 mega.karbonode.top systemd[1]: Started karbowanecd.
+Jul 03 15:20:34 mega.karbonode.top karbowanecd[23749]: 2019-Jul-03 15:20:34.906243 INFO    karbowanec v1.6.5.860 (41b1aab)
+Jul 03 15:20:34 mega.karbonode.top karbowanecd[23749]:
+Jul 03 15:20:34 mega.karbonode.top karbowanecd[23749]:   _|    _|    _|_|    _|_|_|    _|_|_|      _|_|
+Jul 03 15:20:34 mega.karbonode.top karbowanecd[23749]:   _|  _|    _|    _|  _|    _|  _|    _|  _|    _|
+Jul 03 15:20:34 mega.karbonode.top karbowanecd[23749]:   _|_|      _|_|_|_|  _|_|_|    _|_|_|    _|    _|
+Jul 03 15:20:34 mega.karbonode.top karbowanecd[23749]:   _|  _|    _|    _|  _|    _|  _|    _|  _|    _|
+Jul 03 15:20:34 mega.karbonode.top karbowanecd[23749]:   _|    _|  _|    _|  _|    _|  _|_|_|      _|_|
+Jul 03 15:20:34 mega.karbonode.top karbowanecd[23749]:
 lines 1-18/18 (END)
 ```
 
-And check your Karbo masternode from browser:
-- http://YOUR.KARBO.NODE.IP:32348/feeaddress
-- http://YOUR.KARBO.NODE.IP:32348/getinfo
+And check your Karbo masternode from browser:  
+(don't forget to change server url to yours)
+- http://karbonode.top:32348/feeaddress
+- http://karbonode.top:32348/getinfo
 
 You should see something like
 ```
-{"fee_address":"KaAxHCPtJaFGDq4xLn3fASf3zVrAmqyE4359zn3r3deVjCeM3CYq7K4Y1pkfZkjfRd1W2VPXVZdA5RBdpc4Vzamo1H4F5qZ","status":"OK"}
+{"fee_address":"KixW1oDMYMyabY6CdwS13fQuUwmUeXTPThF9s9JfDggbXSQGnZXkrP9LvcJtV9x7qb2pLsSobkXWXCrPsGGeC1V6VPBhPva","status":"OK"}
 ```
 and
 ```
-{"already_generated_coins":"7211265.290723158339","alt_blocks_count":0,"block_major_version":4,"block_minor_version":0,"contact":"","difficulty":5913562593,"fee_address":"KaAxHCPtJaFGDq4xLn3fASf3zVrAmqyE4359zn3r3deVjCeM3CYq7K4Y1pkfZkjfRd1W2VPXVZdA5RBdpc4Vzamo1H4F5qZ","grey_peerlist_size":4997,"height":334835,"incoming_connections_count":0,"last_block_difficulty":5776420295,"last_block_reward":10638219251617,"last_block_timestamp":1552129953,"last_known_block_index":334834,"min_tx_fee":100000000000,"outgoing_connections_count":8,"readable_tx_fee":"0.100000000000","rpc_connections_count":2,"start_time":1552129743,"status":"OK","top_block_hash":"e0371a70493638699a3311bd62b2b56ad4fc87ae1ced9149c4caaa0623aea867","tx_count":381775,"tx_pool_size":0,"version":"1.6.3.815 (525aaaf)","white_peerlist_size":644}
+{"already_generated_coins":"7610716.850198408475","alt_blocks_count":0,"block_major_version":4,"block_minor_version":0,"contact":"","difficulty":12379436832,"fee_address":"KixW1oDMYMyabY6CdwS13fQuUwmUeXTPThF9s9JfDggbXSQGnZXkrP9LvcJtV9x7qb2pLsSobkXWXCrPsGGeC1V6VPBhPva","grey_peerlist_size":4572,"height":375361,"incoming_connections_count":0,"last_block_difficulty":11254033484,"last_block_reward":9114426667130,"last_block_timestamp":1562158538,"last_known_block_index":375360,"min_tx_fee":100000000000,"outgoing_connections_count":4,"readable_tx_fee":"0.100000000000","rpc_connections_count":1,"start_time":1562160046,"status":"OK","top_block_hash":"f4a86fa082a91cdfc8dfb18b4d4649f79a83a0b607485be65c07be33b42c5924","tx_count":414367,"tx_pool_size":3,"version":"1.6.5.860 (41b1aab)","white_peerlist_size":277}
 ```
 
 # Update KARBO masternode
 1. Login to karbo user, go to karbo folder: 
 ```
 su karbo
-cd /opt/karbo
+cd KARBO
 ```
 2. Check current Karbo version: `./karbowanecd --version`
-3. Download new Karbo binaries, unzip it.
+3. Download new Karbo binaries from https://github.com/seredat/karbowanec/releases/, unzip it.
 4. Stop Karbo daemon: `sudo systemctl stop karbowanecd.service`
 5. Replace Karbo binaries with a fresh one.
 6. Start Karbo daemon: `sudo systemctl start karbowanecd.service` and check Karbo daemon status `sudo systemctl status karbowanecd.service` and version: `./karbowanecd --version`
