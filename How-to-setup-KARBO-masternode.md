@@ -1,6 +1,6 @@
 # Create linux service to start karbowanecd
 
-On this page you will find description how to run karbowanecd with JSON PRC as linux service. I use Ubuntu server 16.03 x64, but this description you can be applied to any of the linux versions with small changes.
+On this page you will find description how to run karbowanecd with JSON PRC as linux service. I use Ubuntu server 18.04 x64, but this description you can be applied to any of the linux versions with small changes.
 
 1. To start service we will use user _karbo_, so lets create it, manage permissions and login:
 ```
@@ -8,18 +8,20 @@ useradd -m -s /bin/bash -G adm,systemd-journal,sudo karbo && passwd karbo
 groupadd karbo
 usermod -a -G karbo karbo
 su karbo
-cd
-mkdir KARBO
 ```
 
-2. Download latest linux version of karbowanec:  
+2. Create directory _/KARBO/_ in home directory of _karbo_ user:
+```
+cd ~
+mkdir KARBO
+cd KARBO
+```
+
+3. Download latest linux version of karbowanec and unpack it:
+
 This one is for Linux 18.04, if you have other version, find a corresponding release at https://github.com/seredat/karbowanec/releases/
 ```
 wget https://github.com/seredat/karbowanec/releases/download/v.1.6.5/karbowanec-bionic-1.6.5_linux_x86_64.zip
-```
-
-3. Unpack it to directory _/opt/karbo/_:
-```
 unzip -j karbowanec-bionic-1.6.5_linux_x86_64.zip -d KARBO
 rm karbowanec-bionic-1.6.5_linux_x86_64.zip
 ```
@@ -65,7 +67,7 @@ ufw status
 Retun to `karbo`
 ```
 su karbo
-cd
+cd ~
 ```
 
 7. Lets check if everything is ok. Try to run daemon with _karbo_ user permission and wait for SYNCHRONIZED OK.
