@@ -29,7 +29,7 @@ Output example:
 
 ### node
 
-To get the current fee from the **karbowanecd** daemon, the HTTP RPC API `/getinfo` method can be used. In response there is `min_tx_fee` parameter which contains minimum tx fee in atomic units and human-readable fee can be found in parameter `readable_tx_fee`.
+To get the current fee from the **karbowanecd** daemon, the HTTP RPC API `/getinfo` method can be used. In response there is `min_fee` parameter which contains minimum tx fee in atomic units.
 
 Output example:
 ```
@@ -41,9 +41,8 @@ Output example:
     "height": 256762,
     "incoming_connections_count": 0,
     "last_known_block_index": 256761,
-    "min_tx_fee": 15662860155,
+    "min_fee": 15662860155,
     "outgoing_connections_count": 3,
-    "readable_tx_fee": "0.015662860155",
     "rpc_connections_count": 1,
     "start_time": 1532547548,
     "status": "OK",
