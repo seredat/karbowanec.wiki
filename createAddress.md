@@ -13,8 +13,8 @@ Request Details:
 
 | Argument       | Mandatory | Description                                                                                                            | Format  | 
 |----------------|-----------|------------------------------------------------------------------------------------------------------------------------|---------|
-| spendSecretKey | No        | Private spend key. If secretSpendKey was specified, RPC Wallet creates spend address                                   | string  |
-| spendPublicKey | No        | Public spend key. If publicSpendKey was specified, RPC Wallet creates view address                                     | string  |
+| **spendSecretKey** | No        | Private spend key. If secretSpendKey was specified, RPC Wallet creates spend address                                   | string  |
+| **spendPublicKey** | No        | Public spend key. If publicSpendKey was specified, RPC Wallet creates view address                                     | string  |
 
 
 ### Response Format:
