@@ -3,7 +3,7 @@ The **createAddress** method creates an additional address in your wallet.
 ### Request Format
 
 JSON-RPC
-``````javascript
+```javascript
 {  
    "method":"createAddress"
 }
