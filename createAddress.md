@@ -24,13 +24,13 @@ JSON-RPC
 {
     "jsonrpc": "2.0",
     "result": {
-        "address": "ccx7L59nUL2jWiyGwfrjZYc21yVcBmHMEbJnhvqC47QbFXZxtV96WaxYLaAhRjv4qwMBzwGakB6VeGWfV9ZZvkAu8j2efKjZzA"
+        "address": "ccx7L59nUL2jWiyGwfrj......fV9ZZvkAu8j2efKjZzA"
     }
 }
 ```
 
 Response Details:
 
-| Argument | Description     | Format | Example                                                                                         |
-|----------|-----------------|--------|-------------------------------------------------------------------------------------------------|
-| address  | Created address | string | KfXkT5VmdqmA7bWqSH37p87hSXBdTpTogN4mGHPARUSJaLse6jbXaVbVkLs3DwcmuD88xfu835Zvh6qBPCUXw6CHK8koDCt |
+| Argument | Description     | Format |
+|----------|-----------------|--------|
+| address  | Created address | string | 
